@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>講座與走讀專題筆記｜Test4Class</title>
+  <meta name="description" content="建築修復、文化資產與都市設計專題講座紀實與走讀筆記總覽。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Noto Serif TC', Georgia, serif;
+      --bg: #fcfbf7;
+      --bg-card: #ffffff;
+      --bg-alt: #f3f0e6;
+      --fg: #1f1d1a;
+      --fg-muted: #5c564e;
+      --border: #e4ded2;
+      --accent: #9e472a;
+      --accent-soft: rgba(158, 71, 42, 0.1);
+      --accent-hover: #7f361e;
+      --shadow: 0 10px 30px rgba(31, 29, 26, 0.06);
+      --shadow-hover: 0 18px 42px rgba(31, 29, 26, 0.12);
+      --radius: 14px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #131211;
+      --bg-card: #1c1a18;
+      --bg-alt: #262320;
+      --fg: #f3efe8;
+      --fg-muted: #aba398;
+      --border: #312d28;
+      --accent: #e08663;
+      --accent-soft: rgba(224, 134, 99, 0.14);
+      --accent-hover: #f09c7b;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+      --shadow-hover: 0 20px 44px rgba(0, 0, 0, 0.48);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      line-height: 1.75;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .count-pill {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--fg-muted);
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .theme-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 56px 24px 32px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-desc {
+      max-width: 680px;
+      color: var(--fg-muted);
+      font-size: 1.04rem;
+      margin-bottom: 28px;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .stat-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      color: var(--fg-muted);
+    }
+
+    /* Controls */
+    .controls {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 24px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--bg-alt);
+      color: var(--fg-muted);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.86rem;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--fg);
+      border-color: var(--border);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 240px;
+      flex: 0 1 280px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Cards Grid */
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 24px 64px;
+      flex: 1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 36px; }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    }
+
+    .card-cover {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--bg-alt);
+    }
+
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .card:hover .card-cover img {
+      transform: scale(1.04);
+    }
+
+    .cover-badges {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .badge-series {
+      background: rgba(19, 18, 17, 0.76);
+      color: #fcfbf7;
+      backdrop-filter: blur(6px);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-date {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .card-body {
+      padding: 24px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.38;
+      margin-bottom: 10px;
+      color: var(--fg);
+    }
+
+    .card-subtitle {
+      font-size: 0.94rem;
+      color: var(--fg-muted);
+      line-height: 1.7;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .meta-list {
+      display: grid;
+      gap: 6px;
+      padding: 14px 16px;
+      background: var(--bg-alt);
+      border-radius: 10px;
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 8px;
+      line-height: 1.5;
+    }
+
+    .meta-key {
+      color: var(--fg-muted);
+      min-width: 56px;
+      flex-shrink: 0;
+      font-weight: 500;
+    }
+
+    .meta-val {
+      color: var(--fg);
+      font-weight: 500;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .photo-count {
+      color: var(--fg-muted);
+      font-size: 0.84rem;
+    }
+
+    .read-link {
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s ease, color 0.2s ease;
+    }
+
+    .card:hover .read-link {
+      gap: 10px;
+      color: var(--accent-hover);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--fg-muted);
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--fg-muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="./" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>講座與走讀專題筆記</span>
+      </a>
+      <div class="nav-actions">
+        <span class="count-pill" id="totalPill">共 2 篇專題</span>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="切換深淺色模式">
+          <span id="themeIcon">🌙</span>
+          <span id="themeText">深色模式</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">Test4Class · Field &amp; Lecture Notes</span>
+    <h1>建築修復與都市設計專題筆記</h1>
+    <p class="hero-desc">
+      收錄講座現場紀實、影像圖輯與重點整理，涵蓋台灣傳統土水工藝、文化資產修復，以及當代都市設計審議與城市生活紋理的深度觀察。
+    </p>
+    <div class="stats-row" id="statsRow"></div>
+  </section>
+
+  <section class="controls" aria-label="篩選與搜尋">
+    <div class="filter-group" id="filterGroup"></div>
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="搜尋標題、講者或關鍵字..." aria-label="搜尋筆記">
+    </div>
+  </section>
+
+  <main>
+    <div class="grid" id="notesGrid"></div>
+  </main>
+
+  <footer>
+    Test4Class 專題筆記索引 · 託管於 <a href="https://github.com/jasoncyr/Test4Class" target="_blank" rel="noopener">GitHub Pages</a>
+  </footer>
+
+  <script>
+    // 新增子網頁時，只需在此陣列加入一筆資料即可自動出現在首頁
+    const NOTES = [
+      {
+        id: 'speech1120',
+        href: 'walks/speech1120/',
+        cover: 'walks/speech1120/img/173102.jpg',
+        coverAlt: '實踐大學演講現場全景',
+        series: '中華民國都市設計學會 專題講座',
+        date: '11/20',
+        category: '都市設計',
+        title: '都市設計審議的回歸——兼談我為何被厭惡二十年？',
+        subtitle: '從基地外向內思考的建築哲學、臺北生活網實況與都市更新「聖牛」迷思的深度剖析。張樞建築師二十年都審第一線的犀利洞察與無私省思。',
+        speaker: '張樞 建築師（與談：林芳慧）',
+        venue: '實踐大學 A棟301教室',
+        photos: 16,
+        tags: ['都市設計', '都審制度', '臺北生活網', '15分鐘城市']
+      },
+      {
+        id: 'speech1108',
+        href: 'walks/speech1108/',
+        cover: 'walks/speech1108/img/112801.jpg',
+        coverAlt: '先嗇宮文化講座現場全景',
+        series: '先嗇宮 115 年文史講座',
+        date: '11/08',
+        category: '文資修復',
+        title: '灰泥築史・鏝刀化境：土水匠師蘇清良的建築修造與職人印記',
+        subtitle: '從中南部竹釘壁茅草屋，到台北賓館、鐵道部與新竹州廳：一位國寶泥水匠師橫跨八十載的技術人生與文化資產修復省思。',
+        speaker: '葉俊麟 老師（中原大學建築系）',
+        venue: '三重先嗇宮文化講座（114 分鐘紀實）',
+        photos: 19,
+        tags: ['文化資產', '古蹟修復', '土水匠師', '蘇清良']
+      }
+    ];
+
+    // Theme management
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      const isDark = theme === 'dark';
+      themeIcon.textContent = isDark ? '☀️' : '🌙';
+      themeText.textContent = isDark ? '淺色模式' : '深色模式';
+    }
+
+    const savedTheme = localStorage.getItem('test4class-theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('test4class-theme', next);
+      applyTheme(next);
+    });
+
+    // Stats
+    const totalPhotos = NOTES.reduce((sum, n) => sum + (n.photos || 0), 0);
+    const categories = ['全部', ...new Set(NOTES.map(n => n.category))];
+    document.getElementById('totalPill').textContent = `共 ${NOTES.length} 篇專題`;
+    document.getElementById('statsRow').innerHTML = `
+      <div class="stat-chip"><span class="stat-num">${NOTES.length}</span><span class="stat-label">篇專題筆記</span></div>
+      <div class="stat-chip"><span class="stat-num">${totalPhotos}</span><span class="stat-label">張現場紀實影像</span></div>
+      <div class="stat-chip"><span class="stat-num">${categories.length - 1}</span><span class="stat-label">大主題領域</span></div>
+    `;
+
+    // Filters & Render
+    let activeCategory = '全部';
+    let searchQuery = '';
+
+    const filterGroup = document.getElementById('filterGroup');
+    const notesGrid = document.getElementById('notesGrid');
+    const searchInput = document.getElementById('searchInput');
+
+    function renderFilters() {
+      filterGroup.innerHTML = categories.map(cat => `
+        <button type="button" class="filter-btn ${cat === activeCategory ? 'active' : ''}" data-cat="${cat}">
+          ${cat}
+        </button>
+      `).join('');
+
+      filterGroup.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderCards();
+        });
+      });
+    }
+
+    function renderCards() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = NOTES.filter(note => {
+        const matchCat = activeCategory === '全部' || note.category === activeCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const haystack = [
+          note.title, note.subtitle, note.speaker, note.venue,
+          note.series, note.category, ...(note.tags || [])
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (!filtered.length) {
+        notesGrid.innerHTML = `<div class="empty-state">找不到符合「${searchQuery}」的專題筆記，請嘗試其他關鍵字。</div>`;
+        return;
+      }
+
+      notesGrid.innerHTML = filtered.map(note => `
+        <a class="card" href="${note.href}">
+          <div class="card-cover">
+            <img src="${note.cover}" alt="${note.coverAlt}" loading="lazy">
+            <div class="cover-badges">
+              <span class="badge-series">${note.series}</span>
+              <span class="badge-date">${note.date}</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">${note.title}</h2>
+            <p class="card-subtitle">${note.subtitle}</p>
+            <div class="meta-list">
+              <div class="meta-row">
+                <span class="meta-key">主講</span>
+                <span class="meta-val">${note.speaker}</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-key">地點</span>
+                <span class="meta-val">${note.venue}</span>
+              </div>
+            </div>
+            <div class="tags">
+              ${(note.tags || []).map(t => `<span class="tag">#${t}</span>`).join('')}
+            </div>
+            <div class="card-footer">
+              <span class="photo-count">📷 ${note.photos} 張現場圖輯</span>
+              <span class="read-link">閱讀完整筆記 →</span>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    renderFilters();
+    renderCards();
+  </script>
+</body>
+</html>
