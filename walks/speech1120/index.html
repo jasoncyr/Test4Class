@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>都市設計審議的回歸——兼談我為何被厭惡二十年？｜張樞建築師走讀紀錄與演講專題</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/*
+ VOICE: 權威實務、深刻批判、富含都市情懷與專業堅持的第一人稱現場筆記
+ IDEA: 將二十年都審實務、都市紋理省思與現場對話提煉為現代雜誌專題深度網頁
+ PICTURE: 結合滿版封面、動態燈箱、簡報比對圖與直式人物特寫，展現豐富視覺與對照
+ COLOUR and TYPE: 主標 Noto Serif TC，內文 Noto Sans TC。紅磚色 #C84B31、松針綠 #1F4E5B、土黃色 #C07D2B
+ LAYOUT: Full-bleed Hero -> Highlight Matrix -> 2-Column Main Workspace (Main & Sticky Rail) -> 4-Card Afterword -> Interactive Lightbox
+*/
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#F8F9FA, #121416);
+  --bg-card: light-dark(#FFFFFF, #1C1F23);
+  --bg-subtle: light-dark(#F0F2F5, #25292E);
+  --text: light-dark(#2B2D42, #E2E8F0);
+  --text-muted: light-dark(#6C757D, #94A3B8);
+  --border: light-dark(#E2E8F0, #2D3748);
+  --acc: light-dark(#C84B31, #E06349);
+  --acc-bg: light-dark(rgba(200,75,49,0.08), rgba(224,99,73,0.15));
+  --teal: light-dark(#1F4E5B, #38B2AC);
+  --ochre: light-dark(#C07D2B, #ED8936);
+  --shadow: light-dark(rgba(0,0,0,0.06), rgba(0,0,0,0.4));
+  --font-serif: 'Noto Serif TC', Georgia, serif;
+  --font-sans: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+  --radius: 8px;
+}
+[data-theme="dark"] {
+  --bg: #121416; --bg-card: #1C1F23; --bg-subtle: #25292E;
+  --text: #E2E8F0; --text-muted: #94A3B8; --border: #2D3748;
+  --acc: #E06349; --acc-bg: rgba(224,99,73,0.15); --teal: #38B2AC; --ochre: #ED8936;
+  --shadow: rgba(0,0,0,0.4);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.75; text-rendering: optimizeLegibility; }
+a { color: var(--acc); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--teal); }
+b { color: var(--acc); font-weight: 700; }
+
+/* Global Header Nav & Controls */
+.top-nav { position: fixed; top: 0; left: 0; right: 0; height: 60px; background: rgba(255,255,255,0.85); backdrop-filter: blur(10px); z-index: 100; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; }
+[data-theme="dark"] .top-nav { background: rgba(18,20,22,0.85); }
+.nav-brand { font-family: var(--font-serif); font-weight: 800; font-size: 1.1rem; color: var(--text); display: flex; align-items: center; gap: 0.5rem; }
+.nav-brand span { color: var(--acc); }
+.theme-toggle { background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text); padding: 0.4rem 0.8rem; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 500; display: flex; align-items: center; gap: 0.4rem; transition: all 0.2s; }
+.theme-toggle:hover { border-color: var(--acc); color: var(--acc); }
+
+/* Hero Section */
+.hero { position: relative; min-height: 92vh; display: flex; align-items: flex-end; padding: 6rem 2rem 4rem; color: #FFF; background: #000; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.65; filter: brightness(0.85); transition: transform 0.8s ease; }
+.hero:hover .hero-bg { transform: scale(1.02); }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.85) 85%); }
+.hero-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; width: 100%; }
+.hero-tag { display: inline-block; background: var(--acc); color: #FFF; padding: 0.3rem 0.8rem; border-radius: 4px; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 1rem; text-transform: uppercase; }
+.hero-title { font-family: var(--font-serif); font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.25; margin-bottom: 1rem; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+.hero-subtitle { font-size: clamp(1.1rem, 2vw, 1.4rem); color: rgba(255,255,255,0.9); font-weight: 400; margin-bottom: 2rem; max-width: 850px; line-height: 1.6; }
+.hero-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; background: rgba(255,255,255,0.1); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.2); padding: 1.5rem; border-radius: var(--radius); }
+.hero-stat { display: flex; flex-direction: column; }
+.hero-stat .label { font-size: 0.75rem; text-transform: uppercase; color: rgba(255,255,255,0.7); font-weight: 700; letter-spacing: 0.5px; }
+.hero-stat .val { font-size: 1.05rem; font-weight: 700; color: #FFF; margin-top: 0.2rem; }
+.hero-expand-btn { position: absolute; top: 80px; right: 2rem; z-index: 10; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.3); color: #FFF; padding: 0.5rem 1rem; border-radius: 20px; cursor: pointer; backdrop-filter: blur(5px); font-size: 0.85rem; transition: 0.2s; }
+.hero-expand-btn:hover { background: var(--acc); border-color: var(--acc); }
+
+/* Highlight Matrix (4 Cards) */
+.highlight-strip { max-width: 1200px; margin: -2rem auto 4rem; padding: 0 1.5rem; position: relative; z-index: 10; }
+.matrix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+.matrix-card { background: var(--bg-card); border: 1px solid var(--border); padding: 1.5rem; border-radius: var(--radius); box-shadow: 0 10px 25px var(--shadow); border-top: 4px solid var(--teal); transition: transform 0.2s; }
+.matrix-card:nth-child(2) { border-top-color: var(--acc); }
+.matrix-card:nth-child(3) { border-top-color: var(--ochre); }
+.matrix-card:nth-child(4) { border-top-color: #6B46C1; }
+.matrix-card:hover { transform: translateY(-4px); }
+.matrix-card h4 { font-family: var(--font-serif); font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text); }
+.matrix-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+/* Main Workspace (2-Column Layout) */
+.workspace { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem 4rem; display: grid; grid-template-columns: 1fr 340px; gap: 3rem; }
+@media (max-width: 992px) { .workspace { grid-template-columns: 1fr; } }
+
+/* Left Main Content */
+.main-content { min-width: 0; }
+.chapter { margin-bottom: 4rem; scroll-margin-top: 80px; }
+.chapter-num { font-family: var(--font-serif); font-size: 0.9rem; font-weight: 800; color: var(--acc); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.4rem; }
+.chapter-title { font-family: var(--font-serif); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; line-height: 1.3; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.75rem; color: var(--text); }
+.prose { font-size: 1.05rem; color: var(--text); line-height: 1.85; margin-bottom: 1.5rem; text-align: justify; }
+.prose p { margin-bottom: 1.25rem; }
+
+/* Callout Box */
+.callout { background: var(--bg-subtle); border-left: 4px solid var(--acc); padding: 1.25rem 1.5rem; margin: 1.8rem 0; border-radius: 0 var(--radius) var(--radius) 0; }
+.callout-title { font-family: var(--font-serif); font-weight: 700; color: var(--acc); margin-bottom: 0.4rem; font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem; }
+.callout p { font-size: 0.95rem; color: var(--text); margin: 0; line-height: 1.65; }
+
+/* Custom Component 1: Comparison Matrix Card */
+.comp-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin: 2rem 0; box-shadow: 0 4px 15px var(--shadow); }
+.comp-card h4 { font-family: var(--font-serif); font-size: 1.15rem; color: var(--text); margin-bottom: 1rem; text-align: center; border-bottom: 1px dashed var(--border); padding-bottom: 0.5rem; }
+.comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+@media (max-width: 600px) { .comp-grid { grid-template-columns: 1fr; } }
+.comp-box { background: var(--bg-subtle); padding: 1rem 1.2rem; border-radius: var(--radius); }
+.comp-box.left { border-top: 3px solid var(--teal); }
+.comp-box.right { border-top: 3px solid var(--acc); }
+.comp-box h5 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text); }
+.comp-box ul { list-style: none; font-size: 0.88rem; color: var(--text-muted); }
+.comp-box li { margin-bottom: 0.4rem; position: relative; padding-left: 1rem; }
+.comp-box li::before { content: "•"; position: absolute; left: 0; color: var(--acc); }
+
+/* Custom Component 2: Policy Evolution Blueprint Bar */
+.blueprint-bar { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin: 2rem 0; }
+.blueprint-bar h4 { font-family: var(--font-serif); font-size: 1.1rem; color: var(--acc); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+.bp-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; position: relative; }
+.bp-step { background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius); border-left: 3px solid var(--ochre); }
+.bp-step .num { font-family: var(--font-serif); font-weight: 800; color: var(--ochre); font-size: 0.85rem; margin-bottom: 0.2rem; }
+.bp-step .title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--text); }
+.bp-step .desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+
+/* Custom Component 3: Q&A Focus Card */
+.qa-card { background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-subtle) 100%); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; margin: 2rem 0; box-shadow: 0 4px 15px var(--shadow); }
+.qa-card-header { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: var(--teal); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+.qa-item { margin-bottom: 1.25rem; }
+.qa-item:last-child { margin-bottom: 0; }
+.qa-q { font-weight: 700; color: var(--acc); font-size: 0.98rem; margin-bottom: 0.4rem; display: flex; gap: 0.4rem; }
+.qa-a { font-size: 0.92rem; color: var(--text); line-height: 1.7; padding-left: 1.5rem; border-left: 2px solid var(--border); }
+
+/* Figures & Photo Wrappers */
+.fig { margin: 2rem 0; border-radius: var(--radius); overflow: hidden; background: var(--bg-card); border: 1px solid var(--border); box-shadow: 0 4px 15px var(--shadow); }
+.fig button[data-ph] { width: 100%; border: none; background: none; cursor: pointer; text-align: left; display: block; position: relative; overflow: hidden; }
+.fig img { width: 100%; height: auto; display: block; transition: transform 0.4s ease; }
+.fig button[data-ph]:hover img { transform: scale(1.02); }
+.fig.slide img { aspect-ratio: 3/2; object-fit: cover; }
+.fig.portrait img { aspect-ratio: 3/4; object-fit: cover; }
+figcaption { padding: 0.8rem 1.2rem; font-size: 0.85rem; color: var(--text-muted); background: var(--bg-card); border-top: 1px solid var(--border); line-height: 1.5; }
+
+/* Duo Images Grid */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0; }
+@media (max-width: 600px) { .duo { grid-template-columns: 1fr; } }
+.duo .fig { margin: 0; }
+
+/* Sticky Right Rail */
+.rail { position: sticky; top: 80px; display: flex; flex-direction: column; gap: 2rem; max-height: calc(100vh - 100px); overflow-y: auto; padding-right: 0.5rem; }
+.rail::-webkit-scrollbar { width: 4px; }
+.rail::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.widget { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: 0 4px 12px var(--shadow); }
+.widget-title { font-family: var(--font-serif); font-size: 0.95rem; font-weight: 800; color: var(--text); margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 0.4rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+
+/* TOC Links */
+.toc-list { list-style: none; font-size: 0.88rem; }
+.toc-list li { margin-bottom: 0.5rem; }
+.toc-list a { color: var(--text-muted); display: block; padding: 0.2rem 0.5rem; border-radius: 4px; transition: all 0.2s; }
+.toc-list a:hover, .toc-list a.active { color: var(--acc); background: var(--acc-bg); font-weight: 700; padding-left: 0.75rem; }
+
+/* Timeline List */
+.tl-list { list-style: none; position: relative; padding-left: 1rem; border-left: 2px solid var(--border); font-size: 0.85rem; }
+.tl-item { margin-bottom: 1rem; position: relative; }
+.tl-item::before { content: ""; position: absolute; left: calc(-1rem - 5px); top: 0.4rem; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
+.tl-time { font-family: var(--font-serif); font-weight: 700; color: var(--acc); font-size: 0.8rem; }
+.tl-desc { color: var(--text-muted); margin-top: 0.1rem; line-height: 1.4; }
+
+/* Dossier Card */
+.speaker-dossier { display: flex; flex-direction: column; gap: 0.8rem; }
+.speaker-profile { display: flex; align-items: center; gap: 0.8rem; }
+.speaker-avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--acc); }
+.speaker-info h5 { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+.speaker-info p { font-size: 0.78rem; color: var(--text-muted); }
+
+/* Theme Tags */
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tag { font-size: 0.75rem; background: var(--bg-subtle); color: var(--text-muted); padding: 0.2rem 0.6rem; border-radius: 12px; border: 1px solid var(--border); }
+
+/* Afterword & Footer */
+.afterword { max-width: 1200px; margin: 4rem auto 0; padding: 0 1.5rem; }
+.afterword-title { font-family: var(--font-serif); font-size: 1.8rem; font-weight: 800; text-align: center; margin-bottom: 2rem; color: var(--text); }
+.afterword-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.afterword-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; box-shadow: 0 4px 15px var(--shadow); }
+.afterword-card h4 { font-family: var(--font-serif); font-size: 1.05rem; color: var(--teal); margin-bottom: 0.6rem; }
+.afterword-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+
+footer { max-width: 1200px; margin: 4rem auto 2rem; padding: 2rem 1.5rem 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.back-to-top { background: var(--bg-card); border: 1px solid var(--border); color: var(--text); padding: 0.4rem 1rem; border-radius: 20px; cursor: pointer; font-size: 0.8rem; transition: 0.2s; }
+.back-to-top:hover { border-color: var(--acc); color: var(--acc); }
+
+/* Interactive Lightbox Modal */
+.lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 1000; display: none; flex-direction: column; justify-content: space-between; padding: 1.5rem; backdrop-filter: blur(10px); }
+.lightbox.active { display: flex; }
+.lb-header { display: flex; justify-content: space-between; align-items: center; color: #FFF; font-size: 0.9rem; }
+.lb-counter { background: rgba(255,255,255,0.15); padding: 0.2rem 0.8rem; border-radius: 12px; font-weight: 700; }
+.lb-close { background: none; border: none; color: #FFF; font-size: 2rem; cursor: pointer; line-height: 1; padding: 0 0.5rem; }
+.lb-body { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; margin: 1rem 0; overflow: hidden; }
+.lb-img { max-width: 90vw; max-height: 75vh; object-fit: contain; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+.lb-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); color: #FFF; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: 0.2s; }
+.lb-nav:hover { background: var(--acc); border-color: var(--acc); }
+.lb-prev { left: 1rem; } .lb-next { right: 1rem; }
+.lb-caption { color: rgba(255,255,255,0.9); font-size: 0.95rem; text-align: center; max-width: 800px; margin: 0 auto; line-height: 1.5; background: rgba(0,0,0,0.4); padding: 0.8rem 1.5rem; border-radius: var(--radius); }
+</style>
+</head>
+<body>
+
+<!-- Navigation Header -->
+<header class="top-nav">
+  <div class="nav-brand">
+    <span>都市設計專題</span>｜走讀現場與演講紀錄
+  </div>
+  <button class="theme-toggle" id="themeToggle" aria-label="切換深淺色模式">
+    <span id="themeIcon">🌙</span> <span id="themeText">深色模式</span>
+  </button>
+</header>
+
+<!-- Full-bleed Hero -->
+<section class="hero" id="hero">
+  <img src="img/173102.jpg" alt="實踐大學演講現場全景" class="hero-bg">
+  <div class="hero-overlay"></div>
+  <button class="hero-expand-btn" data-ph="0">🔍 檢視現場大圖</button>
+  <div class="hero-content">
+    <span class="hero-tag">中華民國都市設計學會 專題講座</span>
+    <h1 class="hero-title">都市設計審議的回歸——<br>兼談我為何被厭惡二十年？</h1>
+    <p class="hero-subtitle">從基地外向內思考的建築哲學、臺北生活網實況與都市更新「聖牛」迷思的深度剖析。張樞建築師二十年都審第一線的犀利洞察與無私省思。</p>
+    <div class="hero-meta-grid">
+      <div class="hero-stat">
+        <span class="label">演講時間 / 地點</span>
+        <span class="val">實踐大學 A棟301教室</span>
+      </div>
+      <div class="hero-stat">
+        <span class="label">主講人</span>
+        <span class="val">張樞（張樞建築師事務所）</span>
+      </div>
+      <div class="hero-stat">
+        <span class="label">與談人</span>
+        <span class="val">林芳慧（AECOM 全球總監）</span>
+      </div>
+      <div class="hero-stat">
+        <span class="label">核心亮點</span>
+        <span class="val">基地外向內看 / 公共利益守門</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4-Card Highlight Matrix -->
+<section class="highlight-strip">
+  <div class="matrix-grid">
+    <div class="matrix-card">
+      <h4>01. 從基地外向內看</h4>
+      <p>都市設計的核心價值在於評估基地在整體都市環境中的定位，降低對外部衝擊並積極主動為都市提供公共空間。</p>
+    </div>
+    <div class="matrix-card">
+      <h4>02. 正視臺北生活網</h4>
+      <p>由商業沿街建築與違章巷弄共同交織出的高密度便捷生活網，是臺北最寶貴的活力核心，不應盲目套用外來現代主義。</p>
+    </div>
+    <div class="matrix-card">
+      <h4>03. 都更「聖牛」迷思</h4>
+      <p>特別法導向的過度容積獎勵與強制四面退縮，常常切碎了街廓紋理，將公共資源淪為少數私人財團的資本擴張。</p>
+    </div>
+    <div class="matrix-card">
+      <h4>04. 府外委員的使命</h4>
+      <p>置個人業務於度外，以公共環境為己任。作為府外獨立委員，必須扮演都市公共利益唯一的堅定代言人。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Workspace: 2-Column Layout -->
+<main class="workspace">
+  
+  <!-- Left Column: Main Narrative -->
+  <article class="main-content">
+
+    <!-- Chapter 1 -->
+    <section class="chapter" id="chap1">
+      <div class="chapter-num">CHAPTER 01</div>
+      <h2 class="chapter-title">從基地外向內思考：淡水獸醫所與都市高度控制</h2>
+      <div class="prose">
+        <p>在長達二十多年的都市設計審議（簡稱都審）生涯中，我始終堅持一個核心觀點：<b>都市設計必須從基地外部向內部思考</b>。過去大多數送審的建築案，除了提供地籍圖與法定容積分區外，報告書裡幾乎找不到基地對周邊環境影響的分析。建築師習慣坐在辦公室裡把基地內的平面劃滿一百分，卻忽略了這座建築對整個街廓、視覺景觀與公共環境所帶來的衝擊。</p>
+        <p>都審的基本面是<b>降低對外部環境的衝擊</b>（如車道配置、量體壓迫感），積極面則是<b>提升都市環境的整體品質</b>。我在簡報中特別以淡水家畜疾病防治中心（獸醫研究所）綜合研究大樓案為例。當時審查委員多要求立面必須配合旁邊的古蹟「紅毛城」採用紅磚外牆，但我仔細勘查現場發現，該部位於低處，在馬路上根本看不到，只有從英國領事館回望時才會與紅毛城同框。</p>
+      </div>
+
+      <div class="duo">
+        <figure class="fig">
+          <button data-ph="1" aria-label="查看張樞建築師開場演講大圖">
+            <img src="img/171050.jpg" alt="張樞建築師開場說明都審委員經歷與基地外向內思考">
+          </button>
+          <figcaption>圖 1-1：張樞建築師開場提出「從基地外向內思考」為都市設計之核心精神。</figcaption>
+        </figure>
+        <figure class="fig slide">
+          <button data-ph="2" aria-label="查看淡水家畜疾病防治中心簡報大圖">
+            <img src="img/171951.jpg" alt="淡水家畜疾病防治中心（獸醫研究所）古蹟對照與視角高度控制剖面圖">
+          </button>
+          <figcaption>圖 1-2：淡水獸醫研究所剖面分析，考量與紅毛城、英國領事館之視覺天際線視角與高度控制。</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose">
+        <p>為避免新建築冒出樹冠層破壞古蹟背景天際線，我們團隊與城鄉局同仁在週末現場施放大型氣球並拉捲尺拉測高度，最終精準降下了建築高度。甚至為此案我還被請去行政院「喝咖啡」，與政務委員說明古蹟環境維護的重要性。這個案例證明：<b>都市設計是一項透過科學實驗與環境評估，由外而內調整建築形體的動態過程</b>。</p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">💡 觀念提煉：什麼是「從基地外向內思考」？</div>
+        <p>建築設計通常關注內部單元坪效與機能；都市設計則優先問：「這座建築從街角看過來像什麼？是否遮擋了遠山的視野？是否切斷了鄰里的步行步道？」只有將基地視為都市紋理的一塊拼圖，設計才能擁有公共性。</p>
+      </div>
+    </section>
+
+    <!-- Custom Component 1: Philosophy & Practicality Contrast -->
+    <div class="comp-card">
+      <h4>都市設計哲學 vs. 都審實務規律 對照表</h4>
+      <div class="comp-grid">
+        <div class="comp-box left">
+          <h5>理想的都市設計思考</h5>
+          <ul>
+            <li><b>文理整體性：</b> 契合周邊街道紋理與歷史背景。</li>
+            <li><b>主動公共性：</b> 釋放地面層提供開放公園與人行廊道。</li>
+            <li><b>環境因地制宜：</b> 順應地形、季風與日照調整量體。</li>
+            <li><b>退縮實質效益：</b> 退縮空間應與都市人行網無縫連接。</li>
+          </ul>
+        </div>
+        <div class="comp-box right">
+          <h5>開發商與傳統都審盲點</h5>
+          <ul>
+            <li><b>基地內坪效導向：</b> 追求100分封閉平面，忽視外部衝擊。</li>
+            <li><b>開放空間私有化：</b> 拿了容積獎勵卻設護城河圍牆。</li>
+            <li><b>法規條文套用：</b> 缺乏設計導向，僅做標準Checklist審查。</li>
+            <li><b>零碎退縮：</b> 5%建蔽率降低導致空間散落於建物後方。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 2 -->
+    <section class="chapter" id="chap2">
+      <div class="chapter-num">CHAPTER 02</div>
+      <h2 class="chapter-title">臺北實況與都市計畫專業的二十年衝突</h2>
+      <div class="prose">
+        <p>臺北市都市環境的核心議題，在於<b>「臺北實況」與「都市計畫專業」之間的深層矛盾</b>。臺北最獨特且具活力的，正是由建蔽率法規規定的商業街與巷弄違章共生的<b>「生活網」</b>。這裡商業機能發達、步行動線極佳，形成了獨一無二的巷弄文化。</p>
+        <p>然而，我們許多都市計畫學者與官員，骨子裡仍深深迷信 CIAM（國際現代建築協會）的現代主義教條——堅持絕對的土地使用分區、大基地整體開發、超大建築量體浮在基地中央、四面退縮留白，並以汽車交通為主。這種思想忽視了臺北窗外的真實狀況，甚至視臺北舊市區紋理為落後與土氣。</p>
+      </div>
+
+      <figure class="fig slide">
+        <button data-ph="3" aria-label="查看臺北市都市環境議題簡報大圖">
+          <img src="img/172257.jpg" alt="簡報提出臺北市都市環境議題，解析文理整體性與實況矛盾">
+        </button>
+        <figcaption>圖 2-1：張樞建築師歸納「臺北市都市環境議題」，痛陳欠缺共識的都市環境理念與行政管制弊病。</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>回顧法規演變，民國88年全面降低建蔽率5%，本意是鼓勵留白，結果卻演變成<b>「白色恐怖」</b>——開放空間散落零碎，許多甚至空在房子後方，馬上被加蓋違建。又如技術規則引入綜合設計獎勵，以退縮換取容積，結果造成私有空間公用化的極度混亂。</p>
+      </div>
+
+      <div class="duo">
+        <figure class="fig">
+          <button data-ph="4" aria-label="查看張樞講述臺北路網大圖">
+            <img src="img/173058.jpg" alt="張樞建築師於投影幕前比劃講述臺北都市路網與巷弄文化">
+          </button>
+          <figcaption>圖 2-2：張樞建築師親自指明臺北巷弄網絡與商業街道的互補共生關係。</figcaption>
+        </figure>
+        <figure class="fig slide">
+          <button data-ph="5" aria-label="查看信義計畫區通盤檢討簡報大圖">
+            <img src="img/173910.jpg" alt="簡報分析信義計畫區二次通盤檢討街廓、量體退縮與都市文理轉變">
+          </button>
+          <figcaption>圖 2-3：信義計畫區二次通檢分析，檢討道路兩側活動一致性與街道牆（Street Wall）鑑定。</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose">
+        <p>在信義計畫區二次通盤檢討中，我們修訂了松仁路以西的規定：除了必要的公共退縮外，其餘不計建蔽率，讓建築量體能貼回建築線形成連續的<b>街道牆（Street Wall）</b>。而在文山區老泉里的細部計畫中，因應地形與景美溪防汛道路，我們重新梳理了山河斷面，規劃了林蔭步道與順應山勢的建築退縮，避免了都市計畫在山坡地上亂畫「飛天道路」的荒謬景象。</p>
+      </div>
+
+      <figure class="fig slide">
+        <button data-ph="6" aria-label="查看老泉里沿街店面剖面簡報大圖">
+          <img src="img/174701.jpg" alt="簡報剖剖文山區老泉里因應地形、防汛道路與河川環境之建築退縮斷面">
+        </button>
+        <figcaption>圖 2-4：老泉里水岸細部計畫剖面，結合堤防地下室填土與1樓大建蔽率店家，達成山水視野平衡。</figcaption>
+      </figure>
+    </section>
+
+    <!-- Custom Component 2: Policy Evolution Blueprint Bar -->
+    <div class="blueprint-bar">
+      <h4>臺北都市法規與街廓演進藍圖</h4>
+      <div class="bp-steps">
+        <div class="bp-step">
+          <div class="num">PHASE 01 (1980s)</div>
+          <div class="title">現代主義分區與騎樓</div>
+          <div class="desc">引入信義計畫區大街廓分區，技術規則增訂綜合設計獎勵，開啟退縮換容積時代。</div>
+        </div>
+        <div class="bp-step">
+          <div class="num">PHASE 02 (1999)</div>
+          <div class="title">建蔽率降5%與「留白」</div>
+          <div class="desc">全面調降建蔽率，卻造成基地開放空間零碎化與建物後方違建加蓋。</div>
+        </div>
+        <div class="bp-step">
+          <div class="num">PHASE 03 (2000s)</div>
+          <div class="title">二次通檢與街道牆</div>
+          <div class="desc">信義計畫區與東區檢討道路兩側活動一致性，重新強調騎樓、頂蓋人行道與沿街立面。</div>
+        </div>
+        <div class="bp-step">
+          <div class="num">PHASE 04 (2020s+)</div>
+          <div class="title">都更聖牛與危老衝擊</div>
+          <div class="desc">都更危老法規缺乏都市設計指引，小基地四面退縮造成街廓紋理斷裂與豪宅私有化。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 3 -->
+    <section class="chapter" id="chap3">
+      <div class="chapter-num">CHAPTER 03</div>
+      <h2 class="chapter-title">都市更新的「聖牛」迷思與外來思潮的在地失真</h2>
+      <div class="prose">
+        <p>近年臺灣都市發展最大的問題之一，就是將<b>「都市更新」塑造不可質疑的「聖牛（Holy Cow）」</b>。政府官員與民意代表為了選票與短期經濟效益，全盤站在開發商角度；而中央訂定的都更與危老特別法，對都市空間品質與紋理幾乎零規範，全由臺北地價昂貴的市場買單。</p>
+        <p>許多官員去日本考察六本木（Roppongi Hills），抄回了「綜合設計制度」，散花式地套用在臺北市各種超小基地上。六本木是大基地整體開發，而臺北的小基地危老都更，四面退縮後變成高聳而孤立的「筆筒狀豪宅」，鄰里巷弄依然狹窄，地面層卻立起高牆與護城河，徹底破壞了街廓連續性。</p>
+      </div>
+
+      <div class="duo">
+        <figure class="fig slide">
+          <button data-ph="7" aria-label="查看開發商都市觀念簡報大圖">
+            <img src="img/175558.jpg" alt="簡報探討開發商都市觀念與都更退縮空間對都市街道紋理帶來的影響">
+          </button>
+          <figcaption>圖 3-1：都更完工後高聳退縮豪宅與窄巷對比，豪宅設高牆私有化公共開放空間。</figcaption>
+        </figure>
+        <figure class="fig slide">
+          <button data-ph="8" aria-label="查看21世紀都市觀念簡報大圖">
+            <img src="img/180333.jpg" alt="簡報提及21世紀的城市觀念：低碳、永續、人性化與15分鐘城市">
+          </button>
+          <figcaption>圖 3-2：引用周星馳電影劇照打趣：若只喊「15分鐘城市」等低碳口號卻無視實況，如同無意義對空咆哮。</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose">
+        <p>當今盛行的「21世紀城市口號」——低碳、永續、人性化、15分鐘城市，若沒有落實到具體都市計畫工具中，就只是空洞的口號。事實上，臺北市本身高密度的生活網絡、便捷的公共運輸、無郊區蔓延的特性，早已具備世界級的節能與15分鐘生活圈條件。我們該做的是<b>認清並維護臺北生活網的品質，而非盲目推翻既有紋理</b>。</p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🎙️ 現場金句：臺北市早已是15分鐘城市！</div>
+        <p>「蔣市長去新加坡考察回來嚷著要做15分鐘城市，官員都傻眼了。臺北的生活便利度與密接度比新加坡好太多！我們天天享受著巷弄文化，卻不知道自己擁有一套優異的都市生活架構。」—— 張樞</p>
+      </div>
+    </section>
+
+    <!-- Chapter 4 -->
+    <section class="chapter" id="chap4">
+      <div class="chapter-num">CHAPTER 04</div>
+      <h2 class="chapter-title">都審解密：為何我當委員被厭惡了二十年？</h2>
+      <div class="prose">
+        <p>談到本場演講最具爭議的主題：「我為何被厭惡二十年？」這必須從都審委員會的結構講起。委員會基本上由三種人組成：<b>官員</b>、<b>公會代表</b>（開發商公會與建築師公會）以及<b>府外獨立委員</b>。</p>
+        <p>公務員有行政責任與民代壓力，往往講求依法辦理；開發商公會代表坐在會場邊緣「監軍」，確保開發權益不被剝蝕；最令人痛心的是建築師公會代表，本應是專業組織，卻常常淪為投資商公會的附庸。在這種結構下，<b>府外獨立委員成了都市公共環境與公共利益唯一的代言人</b>。</p>
+      </div>
+
+      <figure class="fig slide">
+        <button data-ph="9" aria-label="查看都審委員會組成簡報大圖">
+          <img src="img/181643.jpg" alt="簡報聚焦都審委員會組成的三種角色：官員、公會代表與府外委員之職責權衡">
+        </button>
+        <figcaption>圖 4-1：都審委員會三方角色的博弈角力分析。府外獨立委員肩負守護公共環境的孤獨重任。</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>我被厭惡的原因主要有五點：</p>
+        <ol style="padding-left: 1.5rem; margin-bottom: 1.25rem;">
+          <li><b>看得懂門道：</b> 我能看破建築圖面下隱藏的違規設計（如商業區二宮夾層、假辦公室真住宅）。</li>
+          <li><b>不裝聾作啞：</b> 發現不對就直言不諱，不退讓也不配合過場。</li>
+          <li><b>不受控且不收禮：</b> 堅持不接建商案子，拒絕一切人情應酬。</li>
+          <li><b>具同儕影響力：</b> 在會場上常幫申請人解套，也會當面駁回其他委員無限上綱的無理要求。</li>
+          <li><b>堅守公共利益：</b> 絕不允許將私人獲利凌駕於都市整體景觀與人行安全之上。</li>
+        </ol>
+      </div>
+
+      <div class="duo">
+        <figure class="fig slide">
+          <button data-ph="10" aria-label="查看集合住宅1樓公共空間簡報大圖">
+            <img src="img/183604.jpg" alt="簡報展示集合住宅一樓公共開放空間平面圖，說明私人化爭議與都審把關重點">
+          </button>
+          <figcaption>圖 4-2：建商將免計容積的公共開放空間規劃為封閉花園與護城河，遭都審會強烈要求導正。</figcaption>
+        </figure>
+        <figure class="fig slide">
+          <button data-ph="11" aria-label="查看北投奇岩生態社區簡報大圖">
+            <img src="img/184831.jpg" alt="簡報解析北投奇岩生態社區計畫，說明丹鳳山與黃崗溪間的生態綠帶系統">
+          </button>
+          <figcaption>圖 4-3：北投奇岩生態社區細部計畫，原始劃設連接山水之綠帶廊道，後因容積移入而品質受損。</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose">
+        <p>在北投奇岩生態社區案中，原先規劃了丹鳳山至黃崗溪的完整生態綠帶，後來卻因為容積移轉政策強行灌入50%容積，讓原本美善的生態美意大打折扣。而在三重富貴段重劃區，開發商設計了「握手樓」與長城式的圍牆，我們透過內規強制要求留設6公尺連續林蔭步道與合理照明，才守住了都市的街廓品質。</p>
+        <p>甚至在慈濟內湖保護區變更案中，面對慈濟的強大光環與市府加持，我堅持將案件拉入專案小組深度審查，擋下了水利淹水區高密度開發的隱患。這些堅持讓我在議會被質詢，甚至促成了限制委員連任的<b>「張樞條款」</b>。最終我主動辭去委員，因為當市府首長與民代失去對專業烏鴉的信任，體制的自我糾錯機制便告失靈。</p>
+      </div>
+
+      <div class="duo">
+        <figure class="fig slide">
+          <button data-ph="12" aria-label="查看三重富貴段重劃區簡報大圖">
+            <img src="img/185525.jpg" alt="簡報檢視三重富貴段重劃區案例與沿街照明、人行通道設計">
+          </button>
+          <figcaption>圖 4-4：三重富貴段重劃區人行步道照明與貫穿空間審查，要求路樹齊整與公共安全照明。</figcaption>
+        </figure>
+        <figure class="fig slide">
+          <button data-ph="13" aria-label="查看演講結語標語大圖">
+            <img src="img/190140.jpg" alt="簡報結語標語：置個人業務於度外，以公共環境為己任">
+          </button>
+          <figcaption>圖 4-5：演講結語標語——「置個人業務於度外，以公共環境為己任」，總結張樞二十年都審心路。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Chapter 5 -->
+    <section class="chapter" id="chap5">
+      <div class="chapter-num">CHAPTER 05</div>
+      <h2 class="chapter-title">對談與交鋒：邁向未來二十五年的都市公共性</h2>
+      <div class="prose">
+        <p>演講後半段由 AECOM 全球建築與人居環境營運總監<b>林芳慧（Nancy）</b>進行深度對談。林總監從國際都市規劃實務出發，提出三個層次思考：Urban Planning 提供底線控制（Infrastructure 公平性）、Urban Design 處理街廓界面，而 Architecture 則服務個體使用者。</p>
+        <p>她指出，美國許多城市 downtown 在 COVID 之後因為過度功能分區與大而無當的私人開放空間（Pocket Parks），淪為治安死角與危險地帶；相對地，臺灣與亞洲城市的緊湊密度與混合使用，展現了強韌的應變力（Resilience）。</p>
+      </div>
+
+      <div class="duo">
+        <figure class="fig">
+          <button data-ph="14" aria-label="查看張樞與林芳慧對談現場大圖">
+            <img src="img/190530.jpg" alt="演講後半段對談環節，主講人張樞建築師與與談人AECOM總監林芳慧同台交流">
+          </button>
+          <figcaption>圖 5-1：對談環節：主講人張樞建築師與 AECOM 全球總監林芳慧同台探討未來都市規劃趨勢。</figcaption>
+        </figure>
+        <figure class="fig portrait">
+          <button data-ph="15" aria-label="查看張樞思考回答提問特寫大圖">
+            <img src="img/190551.jpg" alt="講者張樞於與談Q&amp;A階段專注思考並回應現場聽眾提問">
+          </button>
+          <figcaption>圖 5-2：張樞建築師於 Q&A 階段專注聆聽並深刻回應年輕專業者對都審體制的迷惘。</figcaption>
+        </figure>
+      </div>
+
+      <!-- Custom Component 3: Q&A Focus Card -->
+      <div class="qa-card">
+        <div class="qa-card-header">💬 現場焦點對談與 Q&A 提問精粹</div>
+        
+        <div class="qa-item">
+          <div class="qa-q">Q1. 林芳慧：二十年審查下來，臺北看似成功，但規劃與執行的落差到底出了什麼問題？</div>
+          <div class="qa-a"><b>張樞：</b>臺北的成功來自於強大的民間應變力與緊湊的生活網，而非都市計畫的功勞。問題在於我們一直缺乏對自身城市的自信，盲目引進外來規範。都更老鼠會若持續以高容積獎勵破壞紋理，未來二十五年當人口減少三分之一時，終將引發嚴重的都市後遺症。</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-q">Q2. 林芳慧：當規範已經過時，專業者去挑戰體制卻常被扣上「圖利」帽子，該如何應對？</div>
+          <div class="qa-a"><b>張樞：</b>專業者只要有「抖擻（勇氣）」，在法定授權範圍內該講的就要講！但前提是把法律位階與因為所以講得明明白白，避免單一特例變成惡性通案。同時，官員與府外委員之間需要建立無私的互信，才能給予體制糾錯的空間。</div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>面對未來 2052 年臺北建城 170 周年以及人口劇減的挑戰，張樞建築師給出最終寄語：<b>「認清臺北生活網的優點，利用正確的都市專業工具，維護新舊建築在空間與生活上的整體性。」</b> 都市審議不應淪為呆板的建管 CheckList，而應回歸空間品質與公共利益的初衷。</p>
+      </div>
+    </section>
+
+  </article>
+
+  <!-- Right Sticky Rail -->
+  <aside class="rail">
+    <!-- TOC Widget -->
+    <div class="widget">
+      <div class="widget-title">📌 目錄導覽</div>
+      <ul class="toc-list" id="toc">
+        <li><a href="#chap1" class="active">01. 從基地外向內思考</a></li>
+        <li><a href="#chap2">02. 臺北實況與計畫衝突</a></li>
+        <li><a href="#chap3">03. 都更聖牛與外來思潮</a></li>
+        <li><a href="#chap4">04. 被厭惡二十年的都審</a></li>
+        <li><a href="#chap5">05. 未來25年對談與Q&A</a></li>
+      </ul>
+    </div>
+
+    <!-- Timeline Widget -->
+    <div class="widget">
+      <div class="widget-title">⏱️ 現場時間軸</div>
+      <div class="tl-list">
+        <div class="tl-item">
+          <div class="tl-time">17:10</div>
+          <div class="tl-desc">開場：何謂「從基地外向內思考」哲學</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">17:19</div>
+          <div class="tl-desc">淡水獸醫所與紅毛城古蹟天際線實驗</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">17:30</div>
+          <div class="tl-desc">解析臺北生活網與商業街巷弄文化</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">17:39</div>
+          <div class="tl-desc">信義計畫區二次通檢與街道牆規範</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">17:47</div>
+          <div class="tl-desc">文山區老泉里山河地形細部計畫剖面</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">18:16</div>
+          <div class="tl-desc">都審委員會三方結構與府外委員職責</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">18:48</div>
+          <div class="tl-desc">奇岩社區、三重富貴段與慈濟保護區案</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">19:05</div>
+          <div class="tl-desc">與談交流：張樞 x 林芳慧 跨世代對話</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dossier Widget -->
+    <div class="widget">
+      <div class="widget-title">👤 講者檔案</div>
+      <div class="speaker-dossier">
+        <div class="speaker-profile">
+          <img src="img/171050.jpg" alt="張樞建築師" class="speaker-avatar">
+          <div class="speaker-info">
+            <h5>張樞 建築師</h5>
+            <p>張樞建築師事務所 主持人<br>前臺北市 / 新北市都審委員</p>
+          </div>
+        </div>
+        <div class="speaker-profile" style="margin-top: 0.5rem;">
+          <img src="img/190530.jpg" alt="林芳慧總監" class="speaker-avatar">
+          <div class="speaker-info">
+            <h5>林芳慧 總監</h5>
+            <p>AECOM 全球建築與人居環境營運總監</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Theme Tags Widget -->
+    <div class="widget">
+      <div class="widget-title">🏷️ 主題關鍵字</div>
+      <div class="tags">
+        <span class="tag">都市設計審議</span>
+        <span class="tag">從基地外向內看</span>
+        <span class="tag">臺北生活網</span>
+        <span class="tag">街道牆</span>
+        <span class="tag">都更聖牛</span>
+        <span class="tag">15分鐘城市</span>
+        <span class="tag">公共開放空間</span>
+        <span class="tag">張樞條款</span>
+        <span class="tag">淡水獸醫所</span>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<!-- Afterword Section: 4 Reflective Cards -->
+<section class="afterword">
+  <h3 class="afterword-title">散場後記：二十年都審的四個反思</h3>
+  <div class="afterword-grid">
+    <div class="afterword-card">
+      <h4>一、重塑都市專業信心</h4>
+      <p>臺北市具備極優異的緊湊密度與生活便利性，都市計畫專業不應一味套用西方或日本概念，而應站在在地紋理上提供對的工具。</p>
+    </div>
+    <div class="afterword-card">
+      <h4>二、警惕都更法規失控</h4>
+      <p>特別法導向的都更與危老獎勵，若缺乏都市設計管束，將持續造成街廓斷裂與高牆私有化，把公共稅金轉為私財資本。</p>
+    </div>
+    <div class="afterword-card">
+      <h4>三、獨立烏鴉的體制價值</h4>
+      <p>行政體系極需不涉利益的府外專家擔任「烏鴉」，建立自我診斷糾錯機制。失控的共識決與怕事態度只會招致精華區弊案。</p>
+    </div>
+    <div class="afterword-card">
+      <h4>四、置個人業務於度外</h4>
+      <p>建築師參與都市審議，必須勇敢跨出私利與同儕人情壓力，堅持以公共環境為己任，方能為下一代留下永續宜居的城市。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div>
+    <strong>中華民國都市設計學會 2026 專題演講紀錄</strong><br>
+    主辦單位：中華民國都市設計學會｜協辦單位：實踐大學建築設計學系
+  </div>
+  <button class="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">⬆️ 回到頂端</button>
+</footer>
+
+<!-- Interactive Lightbox Modal -->
+<div class="lightbox" id="lb" aria-modal="true" role="dialog">
+  <div class="lb-header">
+    <span class="lb-counter" id="lbCounter">1 / 16</span>
+    <button class="lb-close" id="lbClose" aria-label="關閉燈箱">&times;</button>
+  </div>
+  <div class="lb-body">
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一張">&#10094;</button>
+    <img src="" alt="" class="lb-img" id="lbImg">
+    <button class="lb-nav lb-next" id="lbNext" aria-label="下一張">&#10095;</button>
+  </div>
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+
+<!-- Embedded JS -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Theme Switching
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const themeText = document.getElementById('themeText');
+  
+  const currentTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = currentTheme;
+  updateThemeUI(currentTheme);
+
+  themeToggle.addEventListener('click', () => {
+    const newTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = newTheme;
+    localStorage.setItem('theme', newTheme);
+    updateThemeUI(newTheme);
+  });
+
+  function updateThemeUI(theme) {
+    if (theme === 'dark') {
+      themeIcon.textContent = '☀️';
+      themeText.textContent = '亮色模式';
+    } else {
+      themeIcon.textContent = '🌙';
+      themeText.textContent = '深色模式';
+    }
+  }
+
+  // Lightbox Data & Controller
+  const phButtons = Array.from(document.querySelectorAll('button[data-ph]'));
+  const lightbox = document.getElementById('lb');
+  const lbImg = document.getElementById('lbImg');
+  const lbCaption = document.getElementById('lbCaption');
+  const lbCounter = document.getElementById('lbCounter');
+  const lbClose = document.getElementById('lbClose');
+  const lbPrev = document.getElementById('lbPrev');
+  const lbNext = document.getElementById('lbNext');
+
+  const gallery = phButtons.map(btn => {
+    const img = btn.querySelector('img') || document.querySelector('.hero-bg');
+    const parentFig = btn.closest('figure');
+    const figCap = parentFig ? parentFig.querySelector('figcaption') : null;
+    return {
+      src: img ? img.src : '',
+      alt: img ? img.alt : '',
+      caption: figCap ? figCap.textContent : (img ? img.alt : '')
+    };
+  });
+
+  let currentIndex = 0;
+
+  function openLightbox(index) {
+    currentIndex = index;
+    updateLightbox();
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function updateLightbox() {
+    const item = gallery[currentIndex];
+    if (!item) return;
+    lbImg.src = item.src;
+    lbImg.alt = item.alt;
+    lbCaption.textContent = item.caption;
+    lbCounter.textContent = `${currentIndex + 1} / ${gallery.length}`;
+  }
+
+  phButtons.forEach((btn, idx) => {
+    btn.addEventListener('click', () => openLightbox(idx));
+  });
+
+  lbClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox || e.target.classList.contains('lb-body')) closeLightbox();
+  });
+
+  lbPrev.addEventListener('click', (e) => {
+    e.stopPropagation();
+    currentIndex = (currentIndex - 1 + gallery.length) % gallery.length;
+    updateLightbox();
+  });
+
+  lbNext.addEventListener('click', (e) => {
+    e.stopPropagation();
+    currentIndex = (currentIndex + 1) % gallery.length;
+    updateLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') {
+      currentIndex = (currentIndex - 1 + gallery.length) % gallery.length;
+      updateLightbox();
+    }
+    if (e.key === 'ArrowRight') {
+      currentIndex = (currentIndex + 1) % gallery.length;
+      updateLightbox();
+    }
+  });
+
+  // TOC Active Scroll Tracking
+  const chapters = document.querySelectorAll('.chapter');
+  const tocLinks = document.querySelectorAll('.toc-list a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    chapters.forEach(chap => {
+      const chapTop = chap.offsetTop - 100;
+      if (window.scrollY >= chapTop) {
+        current = chap.getAttribute('id');
+      }
+    });
+
+    tocLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
