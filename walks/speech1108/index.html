@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灰泥築史・鏝刀化境：土水匠師蘇清良的建築修造與職人印記｜先嗇宮文化講座專題筆記</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/*
+ * DESIGN SYSTEM & ESSENCE
+ * VOICE: 溫潤深沉的文史筆記語調，揉合第一人稱田野觀察與建築歷史哲思，致敬被遺忘的基層泥作職人。
+ * IDEA: 「萬般皆下品，唯有讀書高」長年壓抑了傳統技藝的榮耀；從編竹夾泥到國定古蹟修復，土水師傅蘇清良（良師）用一把鏝刀，刻劃出台灣現代建築文化資產的筋骨。
+ * PICTURE: 講座實況全景、珍貴老照片、古蹟修護簡報、日本左官工藝震撼與國寶匠師晚年巡禮。
+ * COLOUR & TYPE: 
+ *   Noto Serif TC（標題、哲言）+ Noto Sans TC（紮實長文、圖說）
+ *   --acc: #b45309 (陶磚橙赭 / 泥水匠師的土灰與陶瓦火候)
+ *   --teal: #0f766e (灰綠竹篾 / 早期民居竹釘壁自然生息)
+ *   --ochre: #854d0e (古蹟磚石深褐 / 建築骨幹的歲月包漿)
+ * LAYOUT: 滿版 Hero 封面、4格亮點矩陣、左右雙欄閱讀系統（黏性目錄/時間軸/講者檔案）、專屬編年藍圖條、4格散場後記與全功能互動燈箱。
+ */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fcfbf7, #131211);
+  --bg-card: light-dark(#ffffff, #1c1a18);
+  --bg-alt: light-dark(#f3f0e6, #24221f);
+  --fg: light-dark(#26221f, #ece8e1);
+  --fg-mute: light-dark(#6e665d, #a8a096);
+  --border: light-dark(#e3decb, #38332c);
+  --acc: light-dark(#b45309, #d97706);
+  --acc-soft: light-dark(#fef3c7, #451a03);
+  --teal: light-dark(#0f766e, #14b8a6);
+  --teal-soft: light-dark(#ccfbf1, #134e4a);
+  --ochre: light-dark(#854d0e, #ca8a04);
+  --shadow: 0 4px 20px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+  --radius: 8px;
+  --font-serif: "Noto Serif TC", serif;
+  --font-sans: "Noto Sans TC", sans-serif;
+  --max-w: 1240px;
+}
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); line-height: 1.8; font-size: 1.05rem; -webkit-font-smoothing: antialiased; }
+a { color: var(--acc); text-decoration: none; transition: opacity .2s; }
+a:hover { opacity: .8; }
+img { display: block; width: 100%; height: auto; }
+
+/* 頂部全域功能列 */
+.top-nav { position: fixed; top: 0; left: 0; right: 0; height: 54px; background: rgba(19, 18, 17, 0.85); backdrop-filter: blur(8px); z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.top-nav-brand { color: #fcfbf7; font-family: var(--font-serif); font-weight: 800; font-size: 0.95rem; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
+.top-nav-brand span { color: var(--acc); }
+.top-nav-actions { display: flex; align-items: center; gap: 12px; }
+.theme-btn { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 20px; padding: 4px 12px; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.theme-btn:hover { background: rgba(255,255,255,0.22); }
+
+/* Full-bleed Hero */
+.hero { position: relative; width: 100%; min-height: 88vh; display: flex; align-items: flex-end; padding: 100px 32px 60px; overflow: hidden; background: #000; }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; filter: saturate(1.1) brightness(0.9); }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,18,17,0.2) 0%, rgba(19,18,17,0.7) 60%, rgba(19,18,17,0.95) 100%); }
+.hero-zoom { position: absolute; top: 72px; right: 28px; z-index: 10; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 6px 14px; border-radius: 24px; font-size: 0.85rem; cursor: pointer; backdrop-filter: blur(4px); display: flex; align-items: center; gap: 6px; }
+.hero-zoom:hover { background: rgba(0,0,0,0.8); }
+.hero-content { position: relative; z-index: 2; max-width: var(--max-w); margin: 0 auto; width: 100%; color: #fff; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: var(--acc); color: #fff; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; padding: 3px 12px; border-radius: 4px; margin-bottom: 16px; letter-spacing: 1px; }
+.hero-title { font-family: var(--font-serif); font-size: clamp(2.1rem, 4.5vw, 3.4rem); font-weight: 800; line-height: 1.25; margin-bottom: 16px; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+.hero-subtitle { font-size: clamp(1.1rem, 2vw, 1.35rem); color: #e2dbcf; margin-bottom: 24px; font-weight: 400; max-width: 900px; line-height: 1.6; }
+.hero-lead { font-size: 1.05rem; color: #cbd5e1; max-width: 860px; margin-bottom: 36px; line-height: 1.8; border-left: 3px solid var(--acc); padding-left: 16px; }
+
+/* 4格 Hero Stats */
+.hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 24px; }
+.hero-stat-card { background: rgba(255,255,255,0.06); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.12); padding: 14px 18px; border-radius: var(--radius); }
+.hero-stat-kicker { font-size: 0.75rem; text-transform: uppercase; color: #a8a096; letter-spacing: 1px; margin-bottom: 4px; }
+.hero-stat-val { font-size: 1.05rem; font-weight: 700; color: #fff; font-family: var(--font-serif); }
+
+/* 4格現場亮點矩陣 Highlight Strip */
+.strip-wrap { max-width: var(--max-w); margin: -30px auto 40px; padding: 0 24px; position: relative; z-index: 5; }
+.strip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.strip-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); position: relative; border-left: 4px solid var(--acc); }
+.strip-tag { font-size: 0.75rem; font-weight: 700; color: var(--acc); text-transform: uppercase; margin-bottom: 6px; }
+.strip-title { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; color: var(--fg); }
+.strip-desc { font-size: 0.9rem; color: var(--fg-mute); line-height: 1.6; }
+
+/* 雙欄主架構 */
+.main-wrapper { max-width: var(--max-w); margin: 0 auto; padding: 20px 24px 80px; display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: start; }
+@media (max-width: 992px) {
+  .main-wrapper { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* 左側內文排版 */
+.content-area { min-width: 0; }
+.chapter { margin-bottom: 64px; scroll-margin-top: 80px; }
+.chapter-header { margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.ch-num { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--acc); letter-spacing: 1.5px; }
+.ch-title { font-family: var(--font-serif); font-size: 1.8rem; font-weight: 800; color: var(--fg); margin-top: 4px; }
+.ch-sub { font-size: 1rem; color: var(--fg-mute); margin-top: 4px; }
+.para { margin-bottom: 20px; font-size: 1.05rem; line-height: 1.85; text-align: justify; }
+.para b { color: var(--fg); font-weight: 700; border-bottom: 1px dotted var(--acc); }
+
+/* Callout 重點方塊 */
+.callout { background: var(--bg-alt); border-left: 4px solid var(--acc); padding: 20px 24px; border-radius: 0 var(--radius) var(--radius) 0; margin: 28px 0; font-size: 0.98rem; }
+.callout-title { font-family: var(--font-serif); font-weight: 700; color: var(--acc); margin-bottom: 8px; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+.callout-teal { border-left-color: var(--teal); }
+.callout-teal .callout-title { color: var(--teal); }
+
+/* 客製化視覺元件 1：六大工匠位階與待遇光譜 (藍圖條/待遇分析) */
+.craft-spectrum { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin: 32px 0; box-shadow: var(--shadow); }
+.craft-head { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
+.craft-desc { font-size: 0.9rem; color: var(--fg-mute); margin-bottom: 20px; }
+.craft-bars { display: flex; flex-direction: column; gap: 12px; }
+.craft-bar-item { display: grid; grid-template-columns: 100px 1fr 90px; gap: 12px; align-items: center; font-size: 0.9rem; }
+.craft-bar-name { font-weight: 700; }
+.craft-track { background: var(--bg-alt); height: 10px; border-radius: 5px; overflow: hidden; position: relative; }
+.craft-fill { height: 100%; border-radius: 5px; }
+.craft-salary { text-align: right; font-weight: 700; color: var(--fg-mute); font-size: 0.85rem; }
+
+/* 客製化視覺元件 2：良師生平修造編年圖卡 */
+.chrono-timeline { background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin: 36px 0; }
+.chrono-head { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; margin-bottom: 16px; color: var(--fg); }
+.chrono-grid { display: flex; flex-direction: column; gap: 16px; position: relative; }
+.chrono-grid::before { content: ""; position: absolute; top: 12px; bottom: 12px; left: 18px; width: 2px; background: var(--border); }
+.chrono-step { display: grid; grid-template-columns: 40px 1fr; gap: 16px; position: relative; z-index: 2; }
+.chrono-dot { width: 36px; height: 36px; border-radius: 50%; background: var(--bg-card); border: 2px solid var(--acc); color: var(--acc); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
+.chrono-body { background: var(--bg-card); border: 1px solid var(--border); padding: 14px 18px; border-radius: var(--radius); }
+.chrono-year { font-weight: 700; color: var(--acc); font-size: 0.9rem; margin-bottom: 2px; }
+.chrono-txt { font-size: 0.95rem; color: var(--fg); }
+
+/* 照片排版系統 */
+.fig { margin: 28px 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.fig button { width: 100%; border: none; background: transparent; padding: 0; cursor: pointer; text-align: left; display: block; position: relative; }
+.fig button::after { content: "🔍 放大"; position: absolute; bottom: 12px; right: 12px; background: rgba(0,0,0,0.65); color: #fff; font-size: 0.75rem; padding: 3px 8px; border-radius: 4px; opacity: 0; transition: opacity .2s; }
+.fig button:hover::after { opacity: 1; }
+.fig img { width: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+.fig:hover img { transform: scale(1.015); }
+.fig figcaption { padding: 12px 16px; font-size: 0.88rem; color: var(--fg-mute); line-height: 1.6; border-top: 1px solid var(--border); background: var(--bg-alt); }
+.fig.slide img { aspect-ratio: 16 / 10; }
+.fig.portrait img { aspect-ratio: 3 / 4; max-height: 540px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0; }
+@media (max-width: 640px) { .duo { grid-template-columns: 1fr; } }
+
+/* 右側黏性檔案欄 Sticky Right Rail */
+.side-rail { position: sticky; top: 74px; display: flex; flex-direction: column; gap: 24px; font-size: 0.9rem; }
+.rail-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+.rail-title { font-family: var(--font-serif); font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--fg); border-bottom: 2px solid var(--acc); padding-bottom: 8px; margin-bottom: 14px; }
+
+/* 黏性目錄 */
+.toc-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.toc-item a { color: var(--fg-mute); text-decoration: none; display: block; padding: 4px 8px; border-radius: 4px; line-height: 1.4; transition: all .2s; }
+.toc-item a:hover { background: var(--bg-alt); color: var(--acc); }
+
+/* 時間軸清單 */
+.rail-timeline { display: flex; flex-direction: column; gap: 12px; position: relative; }
+.rail-timeline::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
+.rtl-item { position: relative; padding-left: 24px; }
+.rtl-item::before { content: ""; position: absolute; left: 4px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--acc); border: 2px solid var(--bg-card); }
+.rtl-time { font-size: 0.8rem; font-weight: 700; color: var(--acc); }
+.rtl-desc { color: var(--fg); font-size: 0.85rem; line-height: 1.4; margin-top: 2px; }
+
+/* 講者檔案 Dossier */
+.dossier-box { display: flex; flex-direction: column; gap: 10px; }
+.dossier-row { display: flex; justify-content: space-between; font-size: 0.85rem; border-bottom: 1px dashed var(--border); padding-bottom: 6px; }
+.dossier-lbl { color: var(--fg-mute); }
+.dossier-val { font-weight: 600; color: var(--fg); text-align: right; }
+
+/* 關鍵詞標籤 */
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-pill { background: var(--bg-alt); color: var(--fg); padding: 4px 10px; border-radius: 14px; font-size: 0.75rem; border: 1px solid var(--border); }
+
+/* 4-Card Afterword 散場後記 */
+.afterword-wrap { max-width: var(--max-w); margin: 40px auto 60px; padding: 0 24px; }
+.afterword-head { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 800; margin-bottom: 24px; text-align: center; }
+.afterword-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.af-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; }
+.af-idx { font-size: 0.8rem; font-weight: 700; color: var(--acc); margin-bottom: 8px; }
+.af-title { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; color: var(--fg); }
+.af-txt { font-size: 0.92rem; color: var(--fg-mute); line-height: 1.65; }
+
+/* 頁尾 */
+footer { background: var(--bg-alt); border-top: 1px solid var(--border); padding: 40px 24px; text-align: center; font-size: 0.9rem; color: var(--fg-mute); }
+.footer-inner { max-width: var(--max-w); margin: 0 auto; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.back-to-top { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-card); border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px; color: var(--fg); font-size: 0.85rem; margin-top: 8px; }
+.back-to-top:hover { border-color: var(--acc); color: var(--acc); }
+
+/* 互動照片燈箱 */
+.lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; }
+.lightbox.active { display: flex; }
+.lb-content { position: relative; max-width: 1000px; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.lb-img { max-height: 75vh; max-width: 100%; object-fit: contain; border-radius: 4px; box-shadow: 0 0 30px rgba(0,0,0,0.8); }
+.lb-caption { color: #f1f5f9; font-size: 0.95rem; margin-top: 16px; text-align: center; line-height: 1.6; max-width: 800px; }
+.lb-counter { color: #94a3b8; font-size: 0.8rem; margin-top: 6px; }
+.lb-close { position: absolute; top: -44px; right: 0; background: none; border: none; color: #fff; font-size: 2rem; cursor: pointer; padding: 4px 10px; }
+.lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 1.8rem; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(4px); transition: background .2s; }
+.lb-prev:hover, .lb-next:hover { background: rgba(255,255,255,0.3); }
+.lb-prev { left: -60px; }
+.lb-next { right: -60px; }
+@media (max-width: 768px) {
+  .lb-prev { left: 8px; }
+  .lb-next { right: 8px; }
+  .lb-close { top: -40px; right: 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- 頂部功能列 -->
+<nav class="top-nav">
+  <div class="top-nav-brand">先嗇宮文化講座 <span>/</span> 葉俊麟</div>
+  <div class="top-nav-actions">
+    <button class="theme-btn" id="theme-toggle" aria-label="切換外觀配色">🌓 模式切換</button>
+  </div>
+</nav>
+
+<!-- Full-bleed Hero 封面 -->
+<header class="hero">
+  <img src="img/112801.jpg" alt="先嗇宮文化講座現場全景" class="hero-bg" id="hero-img">
+  <div class="hero-overlay"></div>
+  <button class="hero-zoom" id="hero-zoom-btn">🔍 檢視現場原圖</button>
+  <div class="hero-content">
+    <div class="hero-eyebrow">先嗇宮 115 年文史講座專題筆記</div>
+    <h1 class="hero-title">灰泥築史・鏝刀化境<br>土水匠師蘇清良的建築修造與職人印記</h1>
+    <p class="hero-subtitle">從中南部竹釘壁茅草屋，到台北賓館、鐵道部與新竹州廳：一位國寶泥水匠師橫跨八十載的技術人生與文化資產修復省思</p>
+    <p class="hero-lead">「在台灣傳統六大工匠體系裡，土水師傅往往肩負最粗重繁雜的工項，卻長年承受最低廉的薪資與最被忽視的地位。然而正是這雙歷經白灰、泥漿浸潤的手，修復了台灣最具分量的國定古蹟。」——本場講座由中原大學文資修復權威<b>葉俊麟老師</b>主講，深情回顧已故人間國寶「良伯」蘇清良的修造歷程，直面當代古蹟修復與工匠斷層的深層焦慮。</p>
+    
+    <!-- 4 格 Hero Stats -->
+    <div class="hero-stats">
+      <div class="hero-stat-card">
+        <div class="hero-stat-kicker">講座日期與地點</div>
+        <div class="hero-stat-val">三重先嗇宮文化講座</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="hero-stat-kicker">演講時長與紀錄</div>
+        <div class="hero-stat-val">114 分鐘完整紀實</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="hero-stat-kicker">主講人 / 專長</div>
+        <div class="hero-stat-val">葉俊麟 老師（中原建築）</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="hero-stat-kicker">核心修復案例</div>
+        <div class="hero-stat-val">鐵道部、台北賓館、新竹州廳</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 4 格現場亮點矩陣 -->
+<section class="strip-wrap">
+  <div class="strip-grid">
+    <div class="strip-card">
+      <div class="strip-tag">工匠位階的反思</div>
+      <h3 class="strip-title">做頭水（土水）的宿命</h3>
+      <p class="strip-desc">在大木、小木、石作、磚雕與彩繪等六大匠系中，土水師傅能獨自起造全屋，卻長年居於薪資與社會評價的最底層。</p>
+    </div>
+    <div class="strip-card">
+      <div class="strip-tag">民居到廟宇契機</div>
+      <h3 class="strip-title">舉頭三尺有神明</h3>
+      <p class="strip-desc">28歲承攬歸仁武當山上帝廟，施工遇蛇驚受「蛇腳母通打」神喻，良師賣妻嫁妝金飾賠本完工，奠定終身敬畏戒慎。</p>
+    </div>
+    <div class="strip-card">
+      <div class="strip-tag">左官鏝刀的衝擊</div>
+      <h3 class="strip-title">日幣上萬的工具哲學</h3>
+      <p class="strip-desc">修復台北賓館與日本左官職人交流，見識60元五金行抹刀與數千元黑金剛鋼刀之差，震撼下自磨模版昇華為線角巨匠。</p>
+    </div>
+    <div class="strip-card">
+      <div class="strip-tag">國寶的最後身影</div>
+      <h3 class="strip-title">88歲仍立於鷹架之上</h3>
+      <p class="strip-desc">退休後因兒子一通電話重出江湖25年，獲文化部登錄「重要保存技術保存者」，直至辭世當天清晨仍心繫工程現場。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 主工作區（雙欄） -->
+<div class="main-wrapper">
+  
+  <!-- 左側長文報導 -->
+  <main class="content-area">
+    
+    <!-- 章節 1 -->
+    <section class="chapter" id="ch1">
+      <div class="chapter-header">
+        <span class="ch-num">Chapter 01</span>
+        <h2 class="ch-title">被遺忘的建築基石：傳統六大工匠與土水師傅的位階困境</h2>
+        <div class="ch-sub">萬般皆下品的社會偏見下，支撐台灣傳統聚落的最底層勞動</div>
+      </div>
+      
+      <p class="para">演講伊始，三重先嗇宮講座現場座無虛席。在幽微而充滿歷史質感的氛圍中，<b>葉俊麟老師</b>先向聽眾拋出一個直指核心的反思：在台灣文史走讀與古蹟導覽中，大眾習慣仰望精雕細琢的藻井、斑斕生動的交趾陶、氣勢恢宏的彩繪與石雕，然而，究極支撐整座建築拔地而起、遮風避雨的<b>「土水師傅（做頭水，thôo-tsuí）」</b>，究竟算不算工藝？我們是否曾給予過相應的尊崇？</p>
+
+      <div class="duo">
+        <figure class="fig">
+          <button data-ph="img/093731.jpg" data-cap="先嗇宮文化講座開場引言，現場文史學員齊聚聆聽台灣現代建築文化資產的故事">
+            <img src="img/093731.jpg" alt="先嗇宮講座現場開場">
+          </button>
+          <figcaption>先嗇宮文化講座現場，學員聚精會神聆聽葉俊麟老師開場引言。</figcaption>
+        </figure>
+        <figure class="fig">
+          <button data-ph="img/094249.jpg" data-cap="葉俊麟老師開宗明義剖析傳統建築六大工匠體系，指出泥水匠長年背負的低薪與偏見">
+            <img src="img/094249.jpg" alt="葉俊麟老師開場破題">
+          </button>
+          <figcaption>葉俊麟老師開宗明義剖析傳統建築六大工匠體系，指出泥水匠長年背負的低薪與重勞動。</figcaption>
+        </figure>
+      </div>
+
+      <p class="para">葉老師梳理台灣傳統建築工程，指出一座標準的殿堂或大厝，通常匯聚了<b>六大工匠體系</b>：主管柱樑結構與建築總體設計的<b>「大木作」</b>（古代形同今日之建築師）；負責雕花門窗、神龕裝飾的<b>「小木作」</b>；雕琢柱礎、階石與抱鼓石的<b>「石作」</b>；砌造斗砌牆體乃至細膩磨磚雕刻的<b>「磚作」</b>；賦予建築保護層與文學典故的<b>「彩繪作」</b>；以及閩南與潮汕地區特有的剪黏與泥塑工藝。而在這之外，涵蓋最廣、環境最惡劣的，正是<b>「泥水作（土水作）」</b>。</p>
+
+      <!-- 客製化元件 1：六大工匠薪水與工項光譜 -->
+      <div class="craft-spectrum">
+        <div class="craft-head">傳統建築工匠工資與位階光譜比較</div>
+        <div class="craft-desc">葉俊麟老師提問：「六種師傅裡，靠哪一種師傅單獨一人就能把一棟民居蓋起來？而哪一種師傅日薪永遠最低？」答案都是土水師傅。</div>
+        <div class="craft-bars">
+          <div class="craft-bar-item">
+            <span class="craft-bar-name">大木作師傅</span>
+            <div class="craft-track"><div class="craft-fill" style="width: 95%; background: var(--ochre);"></div></div>
+            <span class="craft-salary">頂級高薪</span>
+          </div>
+          <div class="craft-bar-item">
+            <span class="craft-bar-name">石作 / 彩繪</span>
+            <div class="craft-track"><div class="craft-fill" style="width: 85%; background: var(--ochre);"></div></div>
+            <span class="craft-salary">高額技術薪</span>
+          </div>
+          <div class="craft-bar-item">
+            <span class="craft-bar-name">小木作 / 磚雕</span>
+            <div class="craft-track"><div class="craft-fill" style="width: 78%; background: var(--acc);"></div></div>
+            <span class="craft-salary">精緻工藝薪</span>
+          </div>
+          <div class="craft-bar-item">
+            <span class="craft-bar-name">剪黏泥塑</span>
+            <div class="craft-track"><div class="craft-fill" style="width: 70%; background: var(--teal);"></div></div>
+            <span class="craft-salary">中高技術薪</span>
+          </div>
+          <div class="craft-bar-item">
+            <span class="craft-bar-name">土水師傅（大工）</span>
+            <div class="craft-track"><div class="craft-fill" style="width: 35%; background: #94a3b8;"></div></div>
+            <span class="craft-salary">全體最低薪</span>
+          </div>
+          <div class="craft-bar-item">
+            <span class="craft-bar-name">小工（挑擔伴泥）</span>
+            <div class="craft-track"><div class="craft-fill" style="width: 20%; background: #cbd5e1;"></div></div>
+            <span class="craft-salary">最微薄工資</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="para">「土水師傅做什麼？砌磚、疊土埆、上屋頂鋪瓦覆草、抹灰泥壁、打地坪、做磨石子……你只要請一個土水師傅，他就能獨自把一間家屋從無到有立起來。但如果去查工資帳本，<b>99% 的機率，土水作的日薪是所有工種裡面最低的</b>。」葉老師感嘆，在重文輕藝、「萬般皆下品，唯有讀書高」的功利氛圍下，土水師傅常被視為出粗力的「港大人（粗工）」，其妻子往往充當小工在工地挑沙拌灰，在最灰塵撲鼻、烈日曝曬的環境中流汗，卻始終得不到如同木雕、漆藝般的藝術尊稱。</p>
+    </section>
+
+    <!-- 章節 2 -->
+    <section class="chapter" id="ch2">
+      <div class="chapter-header">
+        <span class="ch-num">Chapter 02</span>
+        <h2 class="ch-title">烽火童年與三年四個月：湖內農家少年的泥水啟蒙</h2>
+        <div class="ch-sub">從躲空襲的公學校，到偷抄「寸白簿」出師的修煉年代</div>
+      </div>
+
+      <p class="para">正是在這樣的時代背景下，一代傳奇匠師<b>蘇清良</b>（業界尊稱為「良司」、「良伯」）走進了泥作天地。良師於昭和10年（1935）出生於高雄州岡山郡湖內庄（現高雄市湖內區），地處台南與高雄交界，家庭務農，共有六男三女，良師排行老二。良師八歲入讀大湖國民學校，彼時正值太平洋戰爭末期，美軍轟炸頻繁，良師的童年幾乎是在警報長鳴與躲防空壕中度過。</p>
+
+      <figure class="fig slide">
+        <button data-ph="img/095535.jpg" data-cap="簡報介紹蘇清良（良師）的生平身世：1935年出生於高雄湖內，八歲入學即遇太平洋戰爭空襲，戰後十六歲投身土水學徒">
+          <img src="img/095535.jpg" alt="蘇清良生平簡報">
+        </button>
+        <figcaption>簡報投影片回顧蘇清良早期生平：昭和10年出生於高雄湖內庄，歷經戰火與三年四個月紮實學徒訓練。</figcaption>
+      </figure>
+
+      <p class="para">小學校畢業後，眼見家中農地有限且終年辛勞，16歲的良師決心學習一技之長，拜同村前輩為師踏入土水業。早年學徒制度嚴苛，標準的<b>「三年四個月」</b>內，前兩年幾乎摸不到鏝刀。每天清晨不到六點便要起身挑水、準備洗臉水服侍師傅，到了工地則負責挑磚、篩沙、伴石灰、洗抹刀，下工後還得清洗所有工具。直到第三年，師傅才首度允許他站上腳手抹牆壁。</p>
+
+      <figure class="fig slide">
+        <button data-ph="img/100112.jpg" data-cap="戰後初期中南部常見的編竹夾泥牆（竹釘壁）與茅草屋頂構造，是良師青年時期的看家本領">
+          <img src="img/100112.jpg" alt="早期編竹夾泥牆民居">
+        </button>
+        <figcaption>早期中南部農村盛行的「竹釘壁（編竹夾泥牆）」民居，良師青年時期練就熟練劈竹、編籬、抹泥的紮實基本功。</figcaption>
+      </figure>
+
+      <p class="para">葉老師特別提及一個動人的細節：傳統大木師傅有「丈桿」，而土水師傅起屋時則懷揣一本<b>「寸白簿（魯班尺吉凶尺寸秘笈）」</b>，記載間架比例與門窗迎福避煞之規矩。師傅怕徒弟學成搶飯碗，向來密不外傳。年輕的良師趁師傅午睡時，悄悄取出寸白簿抄寫，由於小學遇戰火認字不多，良師只能半畫半抄將符碼硬記下來。這段戰後初期的克難歲月，良師起造了大量中南部的<b>「編竹夾泥牆（竹釘壁）」</b>茅草民居，親手劈竹破竹、綑紮竹籬、塗抹熟石灰與黏土稻草，打下了深不可測的材料直覺。</p>
+
+      <div class="callout">
+        <div class="callout-title">💡 傳統泥作工法的材料記憶</div>
+        <p>編竹夾泥牆俗稱「竹釘壁」，以刺竹為柱、桂竹劈篾編成網格骨架，先塗覆由黏土、熟石灰、稻穀殼、牛糞或麻絨拌合的第一層泥漿，乾燥後再精修批覆細白灰泥。此工法透氣且具延展性，是早期中南部抗震避潮的核心常民智慧。</p>
+      </div>
+    </section>
+
+    <!-- 章節 3 -->
+    <section class="chapter" id="ch3">
+      <div class="chapter-header">
+        <span class="ch-num">Chapter 03</span>
+        <h2 class="ch-title">上帝廟奇遇與神明戒尺：奠定一生「不敢黑白做」的敬畏心</h2>
+        <div class="ch-sub">歸仁武當山上帝廟的蛇神戒諭，與變賣妻子嫁妝金飾的誠信考驗</div>
+      </div>
+
+      <p class="para">出師後的良師，在28歲那年迎來職業生涯的重大轉折。那一年他剛成婚，師傅接下了台南歸仁<b>「武當山上帝廟」</b>的廂房修造工程，邀他一同承包。殊不知，這是師傅生平第一次承接廟宇工程。民間蓋廟與蓋一般民居迥異，講究神聖法度與極嚴苛的建材精度。</p>
+
+      <figure class="fig slide">
+        <button data-ph="img/100953.jpg" data-cap="歸仁武當山上帝廟奇遇記：基槽出蛇驚遇神明降駕托廟公警示『蛇的腳母通打』，深植匠師一生戒懼之念">
+          <img src="img/100953.jpg" alt="武當山上帝廟施工奇遇">
+        </button>
+        <figcaption>歸仁武當山上帝廟的玄天上帝龜蛇塑像。良師在此工地上經歷了震撼一生的「靈蛇警示」。</figcaption>
+      </figure>
+
+      <p class="para">良師曾親自向葉老師描述工地上發生的兩件「奇遇」。第一件是整地開挖基槽時，掘出早期鋪設的舊石材，附近村民跑來詢問是否能拿去鋪水溝步道。良師與師傅見利民便隨口答應，不料廟祝隨即神色慌張奔出，原來廟中乩童突然降駕，厲聲斥責：「<b>此乃廟產公物，未經神明首肯，焉能擅動分毫！</b>」兩人嚇得冷汗直流，趕緊向村民道歉並將石材全數搬回。</p>
+
+      <p class="para">更震撼的是隨後的「打蛇風波」。工人在開挖地基時，赫然見到一條大蛇自石縫竄出，眾人驚呼拿起鏝刀與鐵鏟作勢要將蛇打死。千鈞一髮之際，廟祝再度狂奔而至將兩人拉入正殿。乩童降旨嚴正告誡：「<b>玄天上帝座下乃是龜蛇神將，蛇的腳母通打（蛇的神性形軀絕不可打殺）！</b>」現場工人面如死灰，只見大蛇昂首緩緩游入草叢安然離去。此二事如當頭棒喝，讓良師與師傅深信「舉頭三尺有神明」，深植了對建築因果的極度戒慎，此後一生修屋，「<b>絕不敢偷工減料，更不敢黑白做（隨便亂做）</b>」。</p>
+
+      <div class="callout callout-teal">
+        <div class="callout-title">🌿 誠信的代價：一鍋鹹魚乾與典當嫁妝金戒</div>
+        <p>由於首次承接廟作嚴重低估工程成本，石灰、砂石與紅磚費用不斷超支。良師堅持完工標準，不僅每日中飯僅與師傅以一條鹹魚乾配白飯度日，最後更咬牙將新婚妻子身上的陪嫁金飾與金戒指全數拿去典當換取材料款。這份即使賠本也要對得起神明與屋主的厚道，讓他在南部建築業界累積了無懈可擊的信任口碑。</p>
+      </div>
+
+      <p class="para">廟宇工程結束後，受挫的良師曾一度轉行養雞，未料半年後遭遇猛烈禽流感，半夜在淒風苦雨中把死雞裝袋忍痛棄置河邊，發覺「術業有專攻」，只得認命重回土水本行。恰逢民國五、六十年代台灣經濟起飛，「販厝（透天連棟住宅）」大爆發，良師憑藉滴水不漏的技術與口碑，帶領堂弟、親屬組成龐大泥作班底，工程應接不暇，甚至連村民算命都要排隊等良師挑吉日動土。直到民國八十年代初期，步入花甲之年的良師自認賺夠了養老金，毅然宣布退休，含飴弄孫，遊歷歐洲各國，心想此生將與灰泥鷹架就此作別。</p>
+    </section>
+
+    <!-- 章節 4 -->
+    <section class="chapter" id="ch4">
+      <div class="chapter-header">
+        <span class="ch-num">Chapter 04</span>
+        <h2 class="ch-title">台北公會堂的一通電話：重出江湖與日本左官工藝的震撼</h2>
+        <div class="ch-sub">63歲跨入公有文資修護領域，從五金行抹刀走向日製極致工藝之境</div>
+      </div>
+
+      <p class="para">命運的安排往往峰迴路轉。1998年10月，良師已退休數年，長子在大型營造廠擔任工地主任，負責國定古蹟<b>台北公會堂（中山堂）</b>的整修工程。當時工地遇到棘手難題：日治時期洋風公共建築中，大量充滿柔美弧度、層次繁複的<b>「灰泥線角（Moulding）」</b>嚴重劣化，北部新一代泥水匠大多只會抹平牆或貼磁磚，根本無法拉出優美線條。兒子無奈下打電話向父親求援：「爸，你能不能上來台北幫忙看一下？」</p>
+
+      <figure class="fig slide">
+        <button data-ph="img/102056.jpg" data-cap="台北公會堂（中山堂）修復工程歷史影像：63歲的良師受兒子之邀重出江湖，自此展開長達25年的古蹟修復生涯">
+          <img src="img/102056.jpg" alt="台北公會堂修復工程">
+        </button>
+        <figcaption>台北公會堂（中山堂）修復檔案照。1998年長子的一通求援電話，讓已退休的良師帶著南部班底重披戰袍。</figcaption>
+      </figure>
+
+      <p class="para">這一看，竟讓良師再度召集了已退休的幾位師兄弟，攜手北上進駐中山堂。良師原本立誓「做完這個案子，滿70歲絕對真正退休」，豈料古蹟界驚為天人，各大營造廠與公部門如獲至寶，邀約如雪片般飛來：淡水紅毛城、台北孔廟、新竹雙堂屋，再到<b>國定古蹟新竹州廳（新竹市政府）</b>。</p>
+
+      <div class="duo">
+        <figure class="fig">
+          <button data-ph="img/104109.jpg" data-cap="葉俊麟老師生動講述良師因買新車遭竊，陰錯陽差繼續留在古蹟界打拚的戲劇化轉折">
+            <img src="img/104109.jpg" alt="葉俊麟老師講述車子遭竊趣事">
+          </button>
+          <figcaption>葉俊麟老師笑談歷史轉折：良師在新竹州廳原本打算再次退休，甚至買了新休旅車，未料新車遭竊促使他繼續留在工地。</figcaption>
+        </figure>
+        <figure class="fig">
+          <button data-ph="img/104320.jpg" data-cap="台北賓館室內泥塑線角修復成果：繁複優雅的西洋古典線板，全由良師手工調配白灰拉線塑型">
+            <img src="img/104320.jpg" alt="台北賓館線板修復成果">
+          </button>
+          <figcaption>台北賓館挑高大廳與迴廊中，華麗嚴謹的巴洛克風灰泥線角，見證了良師出神入化的線板技藝。</figcaption>
+        </figure>
+      </div>
+
+      <p class="para">葉老師回憶，自己在中原大學建築研究所參與新竹州廳施工紀錄時與良師結緣。當時文資觀念初啟，葉老師團隊在工地下工後架起錄音機訪談良師，良師最初極為羞澀，直說「我做粗工的有什麼好記的？」直到學者展現對工匠工法的由衷敬重，良師的文化意識才被徹底點燃。2004年，良師自覺年事已高買了新休旅車準備回鄉養老，不料新車在台南安平未保全險竟遭宵小牽走！葉老師幽默嘆道：「<b>這輩子我講錯話就是恭喜他牽新車，但台灣文資界真的要『感謝』那個小偷——如果車沒丟，良師就真的歸隱了，台灣就少了一位人間國寶！</b>」</p>
+
+      <div class="duo">
+        <figure class="fig">
+          <button data-ph="img/104520.jpg" data-cap="台日泥作技術交流：日本左官職人示範抹刀（鏝）工藝，高超的控水與平整度帶給台灣團隊巨大震撼">
+            <img src="img/104520.jpg" alt="台日左官職人交流現場">
+          </button>
+          <figcaption>修復台北賓館期間，中原大學邀請日本頂級左官匠師來台示範，促成了台日泥作職人的劃時代交鋒。</figcaption>
+        </figure>
+        <figure class="fig">
+          <button data-ph="img/105309.jpg" data-cap="傳統泥作鏝刀工具的演變：從五金行銅板抹刀，到職人自製特製刀具">
+            <img src="img/105309.jpg" alt="抹刀演變簡報">
+          </button>
+          <figcaption>鏝刀工具演變史。良師自此體悟工欲善其事必先利其器的硬道理。</figcaption>
+        </figure>
+      </div>
+
+      <p class="para">2003年修復台灣最高規格官邸<b>「台北賓館」</b>時，中原大學計畫主持人黃俊銘教授引薦了日本頂級<b>「左官職人」</b>來台進行修造技術研討。那一場交流給了良師前所未有的靈魂震撼：日本左官師傅抹牆的平整如鏡、出神入化；更令良師瞠目結舌的是，台灣工人用的是五金行一把幾十元、至多一兩百元的衝壓鐵皮抹刀，而日本職人腰間配備的專業鏝刀，採用高碳黑金剛鋼鍛造，一把動輒三千、五千甚至上萬台幣！</p>
+
+      <div class="duo">
+        <figure class="fig">
+          <button data-ph="img/105557.jpg" data-cap="良師自製拉線角模版（灰匙、回匙）：依據古蹟斷面精準裁切鐵片與木托，在現場拉出極致線條">
+            <img src="img/105557.jpg" alt="線角模版現場施作簡報">
+          </button>
+          <figcaption>良師在台北迪化街打鐵舖訂製並親手打磨的線板模具（灰匙），每一塊都標註修復古蹟的歷史代號。</figcaption>
+        </figure>
+        <figure class="fig">
+          <button data-ph="img/105707.jpg" data-cap="良師63歲踏入古蹟修復界，25年間參與的全台重要古蹟名冊：鐵道部、台北賓館、新竹州廳等皆名列其中">
+            <img src="img/105707.jpg" alt="良師修復古蹟名單簡報">
+          </button>
+          <figcaption>良師生涯參與的國定與市定古蹟清單：從南到北築工地而居，晚年25年全奉獻給台灣現代文資。</figcaption>
+        </figure>
+      </div>
+
+      <p class="para">良師隨後托赴日攻讀博士的葉俊麟老師，在東京兩百年歷史的左官工具老店訂購專屬鏝刀，並特地請木工師傅打造珍木刀匣貼身收藏。更難能可貴的是，良師開始親自到台北迪化街打鐵舖打磨鐵片，回工寮自行鋸裁木托，研發出專門拉製西式圓拱、凹凸複合線角的專用模具<b>「灰匙（回匙）」</b>。每完成一座古蹟，他便在線板模具上用奇筆刻下古蹟名稱，數十把自製模版，宛如一部沉甸甸的台灣古蹟修復立體檔案。</p>
+    </section>
+
+    <!-- 章節 5 -->
+    <section class="chapter" id="ch5">
+      <div class="chapter-header">
+        <span class="ch-num">Chapter 05</span>
+        <h2 class="ch-title">築工地而居二十五年：從泥水工匠到國家級「人間國寶」</h2>
+        <div class="ch-sub">鐵道部竣工的總統同台榮光，與孫子接棒的世代交替</div>
+      </div>
+
+      <p class="para">從63歲受邀踏入中山堂，到88歲高齡，良師整整在古蹟修復現場奮戰了四分之一個世紀。他的足跡遍及<b>國定古蹟台灣總督府交通局鐵道部、台北賓館、台南二中、原台南公會堂、鳳山縣新城、原台南放送局</b>等數十處重大文化資產。營造廠競標時，往往只要在投標書上寫下「蘇清良」三個字，評審委員便點頭放心，因為良師就是工程精確與材料純正的保證。</p>
+
+      <div class="duo">
+        <figure class="fig">
+          <button data-ph="img/110000.jpg" data-cap="講者回顧良師獲高雄市政府登錄為土水修造技術保存者的珍貴歷史時刻">
+            <img src="img/110000.jpg" alt="蘇清良獲頒保存者">
+          </button>
+          <figcaption>2019年，良師85歲，在成大陳保雄教授等學界極力奔走下，正式獲登錄為高雄市無形文化資產保存技術保存者。</figcaption>
+        </figure>
+        <figure class="fig">
+          <button data-ph="img/111115.jpg" data-cap="國定古蹟鐵道部修復園區竣工典禮：蘇清良匠師以貴賓身份受邀，與總統及部會首長並列第一排共同啟動開幕">
+            <img src="img/111115.jpg" alt="鐵道部開幕蘇清良合影">
+          </button>
+          <figcaption>鐵道部園區修復竣工典禮。良師與總統同台啟動開幕，扭轉了台灣建築歷史上「只見官員建築師，不見底層匠師」的陳年舊規。</figcaption>
+        </figure>
+      </div>
+
+      <p class="para">2019年，在成功大學陳保雄教授等學者催生下，高雄市政府正式登錄良師為「文化資產保存技術：土水修造技術」保存者。文化部見其工藝純熟且具不可替代性，隨即啟動中央級審查。2020年國定古蹟台灣總督府鐵道部整修完工，在盛大的開幕儀式上，主辦單位破天荒邀請高齡86歲的蘇清良匠師，與總統、行政院官員、建築師並列台前共同按鈕剪綵。良師將當天與總統的合照洗成特大號相片掛在客廳最醒目處，常欣慰慨嘆：「<b>小時候連書都讀不飽，哪裡想過抹牆壁抹到能跟總統平起平坐！</b>」</p>
+
+      <figure class="fig slide">
+        <button data-ph="img/111758.jpg" data-cap="高齡88歲的良師在工地現場全神貫注修復瓦作、調配灰泥，戴著安全帽親力親為的身影令人動容">
+          <img src="img/111758.jpg" alt="良師88歲現場修瓦作">
+        </button>
+        <figcaption>高齡88歲的良師依然親自攀上屋架進行仰瓦與蓋瓦的「疊七」細緻鋪設，戴著工地安全帽傳承技法。</figcaption>
+      </figure>
+
+      <p class="para">更令人動容的是技術的家族傳承。良師的長子雖未承繼泥作衣缽而成為營造廠高層，但<b>外孫蘇建銘（碩士畢業）</b>從小看著外公與舅舅在泥沙間穿梭，毅然決定跨界拜外公為師。祖孫兩人攜手在全國各處古蹟傳習工作坊示範抹刀走線。2022年，文化部正式公告蘇清良榮獲國家最高榮譽——<b>「重要文化資產保存技術保存者」（俗稱人間國寶）</b>。從早年連寸白簿都要偷偷抄寫的低微學徒，到國家法典認證的殿堂級國寶，良師走過了整整72年的泥作長路。</p>
+
+      <!-- 客製化元件 2：良師生平修造關鍵編年卡 -->
+      <div class="chrono-timeline">
+        <div class="chrono-head">蘇清良（良師）修造人生里程碑</div>
+        <div class="chrono-grid">
+          <div class="chrono-step">
+            <div class="chrono-dot">16</div>
+            <div class="chrono-body">
+              <div class="chrono-year">1950（16歲）｜學徒開端</div>
+              <div class="chrono-txt">拜同村匠師為師，三年四個月挑沙拌灰，起造大量編竹夾泥牆民居與土埆厝。</div>
+            </div>
+          </div>
+          <div class="chrono-step">
+            <div class="chrono-dot">28</div>
+            <div class="chrono-body">
+              <div class="chrono-year">1962（28歲）｜武當山神諭</div>
+              <div class="chrono-txt">承建歸仁上帝廟廂房，經歷靈蛇警誡與典當金戒賠本完工，奠定終身敬畏品質。</div>
+            </div>
+          </div>
+          <div class="chrono-step">
+            <div class="chrono-dot">63</div>
+            <div class="chrono-body">
+              <div class="chrono-year">1998（63歲）｜重出江湖</div>
+              <div class="chrono-txt">長子電話求援台北公會堂線板修復，本欲70歲退休，卻因口碑爆棚深耕北中南古蹟。</div>
+            </div>
+          </div>
+          <div class="chrono-step">
+            <div class="chrono-dot">68</div>
+            <div class="chrono-body">
+              <div class="chrono-year">2003（68歲）｜左官之擊</div>
+              <div class="chrono-txt">台北賓館修復引進日本左官職人交流，購入高階黑金剛鏝刀，自磨特製灰匙模版。</div>
+            </div>
+          </div>
+          <div class="chrono-step">
+            <div class="chrono-dot">85</div>
+            <div class="chrono-body">
+              <div class="chrono-year">2019-2022（85-88歲）｜登錄國寶</div>
+              <div class="chrono-txt">先後獲高雄市保存者、文化部「重要保存技術保存者」（人間國寶），鐵道部與元首並列剪綵。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 章節 6 -->
+    <section class="chapter" id="ch6">
+      <div class="chapter-header">
+        <span class="ch-num">Chapter 06</span>
+        <h2 class="ch-title">驟逝的餘暉與工匠警鐘：台灣無形文資的傳承危局</h2>
+        <div class="ch-sub">2023盛夏的訣別，直視工匠凋零、技術斷崖與全體社會責任</div>
+      </div>
+
+      <p class="para">然而，歲月終究無情。2023年7月10日清晨七點多，葉俊麟老師帶領文史學會學員搭乘遊覽車出訪，手機突然響起良師洪亮的南部鄉音。由於良師近年配戴助聽器說話大聲，葉老師特別走到遊覽車前座應答，電話中良師還關心文化部預計為他舉辦的頒獎典禮籌備進度。當天清晨，良師還精神奕奕騎著機車載結縭六十載的老伴去搭車參加自強活動。未料午後良師略感胸悶不適，由家人陪同至診所就診，傍晚轉診至大醫院，竟於當晚十點安詳辭世，享壽88歲。</p>
+
+      <div class="duo">
+        <figure class="fig">
+          <button data-ph="img/112345.jpg" data-cap="葉俊麟老師回顧與良師亦師亦友的情誼，感念其一生淡泊純粹的職人風骨">
+            <img src="img/112345.jpg" alt="葉俊麟老師感念良師">
+          </button>
+          <figcaption>葉俊麟老師回顧與良師二十載的深厚情誼，良師驟逝雖無受病痛折磨，卻留給台灣文資界無比巨大空缺。</figcaption>
+        </figure>
+        <figure class="fig">
+          <button data-ph="img/112633.jpg" data-cap="演講結尾投影片反思：工匠傳承斷層、修護技藝流失與傳統職人社會地位提升之迫切性">
+            <img src="img/112633.jpg" alt="演講結語反思簡報">
+          </button>
+          <figcaption>演講結語簡報：良師榮獲總統褒揚令，但整個台灣營造體系對傳統土水匠師的體制性忽視依然嚴峻。</figcaption>
+        </figure>
+      </div>
+
+      <p class="para">「聽到消息時整個人完全愣住。良師過世前一週，桃園另一位獲登錄剪黏國寶徐明河師傅也剛仙逝，短短幾天內台灣接連殞落兩位國寶！」葉老師哽咽說道，文化部隨後呈請總統頒發褒揚令，表彰良師對台灣建築資產的崇高貢獻，但繁華落盡，台灣社會必須面對更沉重的冷酷現實——<b>土水技藝正面臨滅絕邊緣</b>。</p>
+
+      <figure class="fig">
+        <button data-ph="img/112804.jpg" data-cap="講座尾聲全體聽眾起立熱烈掌聲致敬，主辦單位與學員深獲啟發，體認守護傳統匠藝的社會集體責任">
+          <img src="img/112804.jpg" alt="先嗇宮講座尾聲致謝">
+        </button>
+        <figcaption>講座尾聲全體文史同好報以熱烈掌聲。從一座老廟到一個世代的背影，土水師傅的故事已深深烙印在聽眾心底。</figcaption>
+      </figure>
+
+      <p class="para">在全場聽眾動容的靜默中，講座主持人走上台前感性總結：現代建築高度依賴機械噴塗、預鑄組裝與大量移工，表面上整齊劃一，但往往一次中度地震就牆裂灰剝；反觀良師一刀一抹調和的白灰石灰泥，歷經百年依然堅韌如新。「<b>今天我們在冷氣房裡讚嘆古蹟之美，如果我們自己、我們的子女都不願意親近泥水勞作，如果在體制上我們給予匠師的日薪與保障依然如此低微，那麼再過十年，台灣的古蹟損壞了，我們將無人可修！</b>」唯有讓年輕世代看見工藝的靈魂與尊嚴，蘇清良一生所揮灑的鏝刀印記，才不會成為絕響。</p>
+    </section>
+
+  </main>
+
+  <!-- 右側黏性檔案欄 Sticky Right Rail -->
+  <aside class="side-rail">
+    
+    <!-- 導覽目錄 -->
+    <div class="rail-card">
+      <div class="rail-title">章節目錄 / TOC</div>
+      <ul class="toc-list">
+        <li class="toc-item"><a href="#ch1">01 被遺忘的建築基石：六大工匠位階</a></li>
+        <li class="toc-item"><a href="#ch2">02 烽火童年與學徒：三年四個月</a></li>
+        <li class="toc-item"><a href="#ch3">03 上帝廟奇遇：不敢黑白做的敬畏</a></li>
+        <li class="toc-item"><a href="#ch4">04 中山堂到左官：抹刀工具的震撼</a></li>
+        <li class="toc-item"><a href="#ch5">05 築工地而居：邁向國家人間國寶</a></li>
+        <li class="toc-item"><a href="#ch6">06 驟逝與警鐘：台灣無形文資危局</a></li>
+      </ul>
+    </div>
+
+    <!-- 講座現場時間軸 -->
+    <div class="rail-card">
+      <div class="rail-title">現場時間軸 / Timeline</div>
+      <div class="rail-timeline">
+        <div class="rtl-item">
+          <div class="rtl-time">[00:00 - 00:15]</div>
+          <div class="rtl-desc">主辦方引言開場；葉老師提問「土水算不算工藝？」破題傳統六大匠系待遇差距。</div>
+        </div>
+        <div class="rtl-item">
+          <div class="rtl-time">[00:18 - 00:27]</div>
+          <div class="rtl-desc">回顧蘇清良早年生活：湖內庄農家、戰火求學與16歲投身三年四個月土水學徒。</div>
+        </div>
+        <div class="rtl-item">
+          <div class="rtl-time">[00:28 - 00:36]</div>
+          <div class="rtl-desc">歸仁武當山上帝廟奇遇：乩童降旨「蛇的腳母通打」，典當金飾完工樹立誠信基石。</div>
+        </div>
+        <div class="rtl-item">
+          <div class="rtl-time">[00:43 - 01:05]</div>
+          <div class="rtl-desc">退休後接獲長子求助電話進駐中山堂；新竹州廳買新車失竊意外留在古蹟修護界。</div>
+        </div>
+        <div class="rtl-item">
+          <div class="rtl-time">[01:06 - 01:19]</div>
+          <div class="rtl-desc">台北賓館遇日本左官職人衝擊；自磨線角模版「灰匙」，展現深厚日式西式泥塑絕學。</div>
+        </div>
+        <div class="rtl-item">
+          <div class="rtl-time">[01:20 - 01:40]</div>
+          <div class="rtl-desc">獲登錄文化部「重要保存技術保存者」；鐵道部園區竣工與總統同台啟動開幕。</div>
+        </div>
+        <div class="rtl-item">
+          <div class="rtl-time">[01:41 - 01:54]</div>
+          <div class="rtl-desc">感念良師2023驟逝；反思工匠地位、缺工危機與文史愛好者的社會傳承使命。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 講者與焦點檔案卡 Dossier -->
+    <div class="rail-card">
+      <div class="rail-title">人物檔案 / Dossier</div>
+      <div class="dossier-box">
+        <div class="dossier-row">
+          <span class="dossier-lbl">主講講者</span>
+          <span class="dossier-val">葉俊麟 老師</span>
+        </div>
+        <div class="dossier-row">
+          <span class="dossier-lbl">主講經歷</span>
+          <span class="dossier-val">中原大學建築系博士 / 教授</span>
+        </div>
+        <div class="dossier-row">
+          <span class="dossier-lbl">傳記主角</span>
+          <span class="dossier-val">蘇清良（良師 / 良伯）</span>
+        </div>
+        <div class="dossier-row">
+          <span class="dossier-lbl">生卒年歲</span>
+          <span class="dossier-val">1935 – 2023（享壽88歲）</span>
+        </div>
+        <div class="dossier-row">
+          <span class="dossier-lbl">國家榮銜</span>
+          <span class="dossier-val">文化部重要保存技術保存者</span>
+        </div>
+        <div class="dossier-row">
+          <span class="dossier-lbl">主要修復</span>
+          <span class="dossier-val">台北賓館、鐵道部、新竹州廳</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 核心主題標籤 -->
+    <div class="rail-card">
+      <div class="rail-title">主題關鍵字 / Themes</div>
+      <div class="tag-cloud">
+        <span class="tag-pill">#土水師傅</span>
+        <span class="tag-pill">#蘇清良</span>
+        <span class="tag-pill">#日本左官</span>
+        <span class="tag-pill">#文化資產修復</span>
+        <span class="tag-pill">#台北賓館</span>
+        <span class="tag-pill">#鐵道部園區</span>
+        <span class="tag-pill">#新竹州廳</span>
+        <span class="tag-pill">#編竹夾泥牆</span>
+        <span class="tag-pill">#灰泥線角</span>
+        <span class="tag-pill">#人間國寶</span>
+        <span class="tag-pill">#先嗇宮文化講座</span>
+        <span class="tag-pill">#缺工省思</span>
+      </div>
+    </div>
+
+  </aside>
+
+</div>
+
+<!-- 4 格散場後記 Afterword -->
+<section class="afterword-wrap">
+  <h2 class="afterword-head">散場後記：石灰水乾涸之後的思辨與餘響</h2>
+  <div class="afterword-grid">
+    <div class="af-card">
+      <div class="af-idx">AFTERWORD 01</div>
+      <h3 class="af-title">技術平等的社會正義</h3>
+      <p class="af-txt">當我們讚賞木雕的龍鳳或彩繪的詩書時，不應忘記砌磚調灰的土水師傅才是建築力學的承載者。打破工種尊卑，給予體力技術者合理的薪資與尊榮，是文化扎根的第一步。</p>
+    </div>
+    <div class="af-card">
+      <div class="af-idx">AFTERWORD 02</div>
+      <h3 class="af-title">工具與技術的自覺</h3>
+      <p class="af-txt">良師見識到日本左官鏝刀後，並未自暴自棄，反而自費求購並親手改良打鐵模具。這種面對外來技藝衝擊時展現的虛心與超越，正是台灣工匠最堅韌的生命力。</p>
+    </div>
+    <div class="af-card">
+      <div class="af-idx">AFTERWORD 03</div>
+      <h3 class="af-title">世代斷裂與傳承困局</h3>
+      <p class="af-txt">雖然良師有外孫承接衣缽，但綜觀全台，能辨識白灰配比、拉出十九世紀古典線板的青年匠師屈指可數。現代學校教育與工地實作的嚴重脫節，仍是文資界未解的痛點。</p>
+    </div>
+    <div class="af-card">
+      <div class="af-idx">AFTERWORD 04</div>
+      <h3 class="af-title">文史愛好者的守護責任</h3>
+      <p class="af-txt">走讀古蹟不只是拍照打卡。如講座主持所言，理解老房子的磚瓦工序、向身邊人傳遞傳統工藝的不可取代性，讓社會理解「匠人即文化」，是每一位公民的共同課題。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 頁尾 -->
+<footer>
+  <div class="footer-inner">
+    <p>先嗇宮 115 年文化講座專題紀實・台灣現代建築文化資產筆記</p>
+    <p>主講：葉俊麟 老師｜紀錄編輯：文史導讀小組｜影像整理與版面設計：Walking Notes Project</p>
+    <a href="#" class="back-to-top" id="back-top">↑ 回到專題頂部</a>
+  </div>
+</footer>
+
+<!-- 全互動燈箱 Lightbox -->
+<div class="lightbox" id="lb">
+  <div class="lb-content">
+    <button class="lb-close" id="lb-close" aria-label="關閉燈箱">&times;</button>
+    <button class="lb-prev" id="lb-prev" aria-label="上一張">&#8249;</button>
+    <img src="" alt="" class="lb-img" id="lb-img">
+    <button class="lb-next" id="lb-next" aria-label="下一張">&#8250;</button>
+    <div class="lb-caption" id="lb-caption"></div>
+    <div class="lb-counter" id="lb-counter"></div>
+  </div>
+</div>
+
+<script>
+// 主題切換邏輯
+const toggleBtn = document.getElementById('theme-toggle');
+const htmlEl = document.documentElement;
+
+function getStoredTheme() {
+  return localStorage.getItem('site-theme') || 'auto';
+}
+function applyTheme(theme) {
+  if (theme === 'auto') {
+    htmlEl.removeAttribute('data-theme');
+  } else {
+    htmlEl.setAttribute('data-theme', theme);
+  }
+}
+applyTheme(getStoredTheme());
+
+toggleBtn.addEventListener('click', () => {
+  const current = htmlEl.getAttribute('data-theme') || 'auto';
+  let next = 'light';
+  if (current === 'auto') next = 'light';
+  else if (current === 'light') next = 'dark';
+  else if (current === 'dark') next = 'auto';
+  localStorage.setItem('site-theme', next);
+  applyTheme(next);
+});
+
+// 平滑捲動至頂部
+document.getElementById('back-top').addEventListener('click', (e) => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// 燈箱互動資料集建立
+const lb = document.getElementById('lb');
+const lbImg = document.getElementById('lb-img');
+const lbCap = document.getElementById('lb-caption');
+const lbCnt = document.getElementById('lb-counter');
+const lbClose = document.getElementById('lb-close');
+const lbPrev = document.getElementById('lb-prev');
+const lbNext = document.getElementById('lb-next');
+
+const photoButtons = Array.from(document.querySelectorAll('button[data-ph]'));
+const heroZoomBtn = document.getElementById('hero-zoom-btn');
+
+let galleryItems = [];
+
+// 收集所有可放大照片
+photoButtons.forEach((btn, idx) => {
+  galleryItems.push({
+    src: btn.getAttribute('data-ph'),
+    cap: btn.getAttribute('data-cap') || ''
+  });
+  btn.addEventListener('click', () => {
+    openLightbox(idx);
+  });
+});
+
+// Hero 放大按鈕加入燈箱
+if (heroZoomBtn) {
+  const heroSrc = document.getElementById('hero-img').getAttribute('src');
+  heroZoomBtn.addEventListener('click', () => {
+    // 尋找是否已有此圖，若無則插入開頭
+    let hIdx = galleryItems.findIndex(i => i.src === heroSrc);
+    if (hIdx === -1) {
+      galleryItems.unshift({
+        src: heroSrc,
+        cap: '先嗇宮文化講座現場全景：葉俊麟老師開講「台灣現代建築文化資產——走進土水師傅的建築匠藝世界」'
+      });
+      hIdx = 0;
+    }
+    openLightbox(hIdx);
+  });
+}
+
+let currentIndex = 0;
+
+function openLightbox(idx) {
+  currentIndex = idx;
+  updateLightbox();
+  lb.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  lb.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function updateLightbox() {
+  const item = galleryItems[currentIndex];
+  lbImg.src = item.src;
+  lbCap.textContent = item.cap;
+  lbCnt.textContent = `（${currentIndex + 1} / ${galleryItems.length}）`;
+}
+
+function nextSlide() {
+  currentIndex = (currentIndex + 1) % galleryItems.length;
+  updateLightbox();
+}
+
+function prevSlide() {
+  currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+  updateLightbox();
+}
+
+lbClose.addEventListener('click', closeLightbox);
+lbNext.addEventListener('click', (e) => { e.stopPropagation(); nextSlide(); });
+lbPrev.addEventListener('click', (e) => { e.stopPropagation(); prevSlide(); });
+
+lb.addEventListener('click', (e) => {
+  if (e.target === lb || e.target.classList.contains('lb-content')) {
+    closeLightbox();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (!lb.classList.contains('active')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowRight') nextSlide();
+  if (e.key === 'ArrowLeft') prevSlide();
+});
+</script>
+
+</body>
+</html>
